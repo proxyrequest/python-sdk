@@ -2,7 +2,7 @@
 
 `openapi/openapi.yaml` is the unfiltered public contract; `openapi/source.json`
 records its source commit and SHA-256. Generation excludes only the disabled
-`sessions_list` and `sessions_destroy` operations, leaving 79 operations in 17
+`sessions_list` and `sessions_destroy` operations, leaving 124 operations in 20
 groups. `client.sessions` and its standalone models are removed. Sticky proxy
 generation options remain available.
 

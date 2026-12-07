@@ -4,6 +4,12 @@ All notable changes to the ProxyRequest Python SDK are documented here.
 
 ## Unreleased
 
+## 4.5.0 (2026-12-07)
+
+- Add package-scoped ZIP code lookup and ZIP targeting for proxy generation. ZIP codes are strings, preserving leading zeros.
+- Add typed static and ISP rental workflows, including catalog and country pricing, cart reservation across rental terms, checkout, renewal, replacement, password rotation, and proxy URL export.
+- Expand sync and async SDK coverage to 124 public API operations, including invoice quotes, KYC, login history, MFA recovery codes, connection limits, and static webhook settings.
+- Use the customer API host in `base_url` for white-label deployments. The new operations require a backend with the corresponding public API capabilities.
 
 ## 4.4.2 (2026-11-15)
 
