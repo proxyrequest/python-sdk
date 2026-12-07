@@ -5,9 +5,8 @@
 [![Python](https://img.shields.io/pypi/pyversions/proxyrequest-sdk.svg?cacheSeconds=300)](https://pypi.org/project/proxyrequest-sdk/)
 
 Official synchronous and asynchronous Python client for the
-[ProxyRequest](https://proxyrequest.com/) public API. It covers 81 supported operations
-in the current contract: users, orders, proxy generation, analytics, invoices,
-packages, locations, webhooks, API keys, Telegram integration, and more.
+[ProxyRequest](https://proxyrequest.com/) public API. It covers static rentals, users, orders, proxy generation, analytics,
+invoices, packages, locations, webhooks, API keys, Telegram integration, and more.
 
 See [analytics formats and compatibility](docs/analytics.md) for Unix timestamps,
 reporting windows, and feed identifiers.
@@ -67,13 +66,15 @@ proof that proxy access is active.
 
 | Scenario | Recommended flow |
 | --- | --- |
+| Static ISP or datacenter rental | Read or export active connections, or reserve an offer, settle checkout, and poll fulfillment before connecting. |
 | Built-in customer checkout | Select a package, create an invoice, obtain its payment link, confirm payment and entitlement, then generate proxy credentials. |
 | Reseller-managed customer | Create a sub-user, assign a package and byte limit from an eligible root order, then generate credentials for that user. |
 | Existing headless platform | Keep your own customer and billing records, persist mappings to ProxyRequest users/packages/orders, and provision through the API. |
 
 See [purchase a package with an invoice](https://github.com/proxyrequest/python-sdk/blob/main/docs/guides/purchase-flow.md)
 and [provision a reseller customer](https://github.com/proxyrequest/python-sdk/blob/main/docs/guides/reseller-provisioning.md)
-for complete Python examples.
+for complete Python examples. For fixed addresses, see the
+[static rental guide](docs/guides/static-rentals.md).
 
 ## Installation
 
@@ -123,9 +124,9 @@ async def list_users() -> None:
 
 ## Resource API
 
-`Client` and `AsyncClient` expose 18 API groups. The pinned public schema contains
-83 operations; disabled `sessions_list` and `sessions_destroy` operations are
-intentionally excluded. Sticky session options in proxy generation remain supported.
+`Client` and `AsyncClient` expose 20 API groups covering 124 operations. The pinned
+schema also lists the disabled `sessions_list` and `sessions_destroy` operations.
+Sticky session options in proxy generation remain supported.
 
 See [backend compatibility and MFA](docs/backend-compatibility.md) for updated
 login examples and response-model migration notes.
@@ -149,6 +150,8 @@ client.webhooks
 client.telegram
 client.settings
 client.news
+client.kyc
+client.static_proxies
 ```
 
 All operation parameters and return values are typed. Request and response
@@ -158,6 +161,26 @@ opaque `str`). Provider balance byte amounts are decimal strings; other byte amo
 
 See the generated [API resource reference](https://github.com/proxyrequest/python-sdk/blob/main/docs/reference/api.md)
 and [model reference](https://github.com/proxyrequest/python-sdk/blob/main/docs/reference/models.md).
+
+### ZIP code targeting
+
+Look up ZIP codes for a proxy package, then pass the country and ZIP code to proxy
+generation. Keep ZIP codes as strings to preserve leading zeros.
+
+```python
+from proxyrequest_sdk.models import GenerateProxyRequest, ProxyGenerationTargetingRequest
+
+page = client.locations.list_zipcodes(package_id=package_id, country_code="us", code="02108")
+if page.results and isinstance(postal_id := page.results[0].id, str):
+    postal = client.locations.get_zipcode(postal_id, package_id=package_id)
+    generated = client.proxies.generate(
+        body=GenerateProxyRequest(
+            package_id=package_id,
+            quantity=1,
+            targeting=ProxyGenerationTargetingRequest(country=postal.country.code, zip_=postal.code),
+        )
+    )
+```
 
 ## Automatic retries and optimistic concurrency
 
