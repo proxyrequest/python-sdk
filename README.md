@@ -124,9 +124,9 @@ async def list_users() -> None:
 
 ## Resource API
 
-`Client` and `AsyncClient` expose 18 API groups. The pinned public schema contains
-83 operations; disabled `sessions_list` and `sessions_destroy` operations are
-intentionally excluded. Sticky session options in proxy generation remain supported.
+`Client` and `AsyncClient` expose 20 API groups covering 124 operations. The pinned
+schema also lists the disabled `sessions_list` and `sessions_destroy` operations.
+Sticky session options in proxy generation remain supported.
 
 See [backend compatibility and MFA](docs/backend-compatibility.md) for updated
 login examples and response-model migration notes.
@@ -150,6 +150,8 @@ client.webhooks
 client.telegram
 client.settings
 client.news
+client.kyc
+client.static_proxies
 ```
 
 All operation parameters and return values are typed. Request and response
@@ -159,6 +161,26 @@ opaque `str`). Provider balance byte amounts are decimal strings; other byte amo
 
 See the generated [API resource reference](https://github.com/proxyrequest/python-sdk/blob/main/docs/reference/api.md)
 and [model reference](https://github.com/proxyrequest/python-sdk/blob/main/docs/reference/models.md).
+
+### ZIP code targeting
+
+Look up ZIP codes for a proxy package, then pass the country and ZIP code to proxy
+generation. Keep ZIP codes as strings to preserve leading zeros.
+
+```python
+from proxyrequest_sdk.models import GenerateProxyRequest, ProxyGenerationTargetingRequest
+
+page = client.locations.list_zipcodes(package_id=package_id, country_code="us", code="02108")
+if page.results and isinstance(postal_id := page.results[0].id, str):
+    postal = client.locations.get_zipcode(postal_id, package_id=package_id)
+    generated = client.proxies.generate(
+        body=GenerateProxyRequest(
+            package_id=package_id,
+            quantity=1,
+            targeting=ProxyGenerationTargetingRequest(country=postal.country.code, zip_=postal.code),
+        )
+    )
+```
 
 ## Automatic retries and optimistic concurrency
 

@@ -9,7 +9,12 @@ from test_backend_compatibility import FIXTURES, mocked_client, result
 
 from proxyrequest_sdk import ApiError
 from proxyrequest_sdk.models import (
+    CartLineRequest,
     InvoiceCreateRequestGatewayEnum,
+    IspCartGroupRequest,
+    IspCartPurchaseRequest,
+    IspCartReservation,
+    LocationSelectionRequest,
     PurchaseMutationRequest,
     RenewalCheckoutRequest,
     RenewalRequestRequest,
@@ -40,6 +45,72 @@ SNAPSHOT = {
     "commission_rate": "0",
     "commission_type": "percentage",
 }
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("asynchronous", [False, True])
+async def test_isp_cart_reserves_multiple_terms_with_one_key(asynchronous: bool) -> None:
+    key = "isp-cart-reservation"
+    reservation = {"order_id": str(ORDER), "reserved_until": DATE}
+    body = IspCartPurchaseRequest(
+        groups=[
+            IspCartGroupRequest(
+                term_id=TERM,
+                items=[
+                    CartLineRequest(
+                        quantity=1, location=LocationSelectionRequest(country_code="US")
+                    )
+                ],
+            ),
+            IspCartGroupRequest(
+                term_id=OFFER,
+                items=[
+                    CartLineRequest(
+                        quantity=2, location=LocationSelectionRequest(country_code="GB")
+                    )
+                ],
+            ),
+        ],
+        idempotency_key=key,
+    )
+    responses: list[httpx.Response | httpx.HTTPError] = [
+        httpx.ReadError("Response lost after reservation"),
+        httpx.Response(201, json=reservation, headers={"Idempotency-Replayed": "true"}),
+        httpx.Response(409, json={"code": "idempotency_conflict", "detail": "Conflict"}),
+    ]
+    async with mocked_client(asynchronous, responses) as (client, requests):
+        response = await result(client.orders.reserve_isp_cart_with_response(body=body))
+        assert response.status_code == 201
+        assert response.idempotency_replayed
+        assert isinstance(response.data, IspCartReservation)
+        assert response.data.order_id == ORDER
+        assert response.data.reserved_until.isoformat() == "2026-11-26T11:00:00+00:00"
+
+        different_cart = IspCartPurchaseRequest(groups=body.groups[:1], idempotency_key=key)
+        with pytest.raises(ApiError) as captured:
+            await result(client.orders.reserve_isp_cart(body=different_cart, idempotency_key=key))
+
+        assert captured.value.status_code == 409
+        assert captured.value.code == "idempotency_conflict"
+        assert captured.value.idempotency_key == key
+        assert [request.method for request in requests] == ["POST"] * 3
+        assert all(request.url.path == "/api/v1/orders/isp-cart/purchase" for request in requests)
+        assert all(request.headers["Idempotency-Key"] == key for request in requests)
+        assert requests[0].content == requests[1].content
+        assert json.loads(requests[2].content) == different_cart.to_dict()
+        assert json.loads(requests[0].content) == {
+            "groups": [
+                {
+                    "term_id": str(TERM),
+                    "items": [{"quantity": 1, "location": {"country_code": "US"}}],
+                },
+                {
+                    "term_id": str(OFFER),
+                    "items": [{"quantity": 2, "location": {"country_code": "GB"}}],
+                },
+            ],
+            "idempotency_key": key,
+        }
 
 
 @pytest.mark.asyncio

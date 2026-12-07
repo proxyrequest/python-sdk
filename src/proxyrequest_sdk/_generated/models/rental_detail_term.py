@@ -9,7 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.duration_kind_enum import DurationKindEnum
+from ..types import UNSET, Unset
+from typing import cast
 from uuid import UUID
+
+if TYPE_CHECKING:
+    from ..models.country_retail_price import CountryRetailPrice
 
 
 T = TypeVar("T", bound="RentalDetailTerm")
@@ -23,9 +28,12 @@ class RentalDetailTerm:
     """ * `hours` - hours * `calendar_months` - calendar_months """
     duration_value: int
     renewal_price_cents: int
+    country_prices: list[CountryRetailPrice] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.country_retail_price import CountryRetailPrice
+
         id = str(self.id)
 
         name = self.name
@@ -35,6 +43,13 @@ class RentalDetailTerm:
         duration_value = self.duration_value
 
         renewal_price_cents = self.renewal_price_cents
+
+        country_prices: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.country_prices, Unset):
+            country_prices = []
+            for country_prices_item_data in self.country_prices:
+                country_prices_item = country_prices_item_data.to_dict()
+                country_prices.append(country_prices_item)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,11 +62,15 @@ class RentalDetailTerm:
                 "renewal_price_cents": renewal_price_cents,
             }
         )
+        if country_prices is not UNSET:
+            field_dict["country_prices"] = country_prices
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.country_retail_price import CountryRetailPrice
+
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -63,12 +82,22 @@ class RentalDetailTerm:
 
         renewal_price_cents = d.pop("renewal_price_cents")
 
+        _country_prices = d.pop("country_prices", UNSET)
+        country_prices: list[CountryRetailPrice] | Unset = UNSET
+        if _country_prices is not UNSET:
+            country_prices = []
+            for country_prices_item_data in _country_prices:
+                country_prices_item = CountryRetailPrice.from_dict(country_prices_item_data)
+
+                country_prices.append(country_prices_item)
+
         rental_detail_term = cls(
             id=id,
             name=name,
             duration_kind=duration_kind,
             duration_value=duration_value,
             renewal_price_cents=renewal_price_cents,
+            country_prices=country_prices,
         )
 
         rental_detail_term.additional_properties = d

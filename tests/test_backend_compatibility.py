@@ -18,6 +18,7 @@ from proxyrequest_sdk.models import (
     DomainsResponse,
     FeedRecord,
     FeedResponse,
+    GenerateProxyRequest,
     GoogleAuthRequest,
     Invoice,
     InvoiceCreateRequest,
@@ -27,6 +28,7 @@ from proxyrequest_sdk.models import (
     InvoiceShort,
     LoginRequest,
     OTPChallenge,
+    ProxyGenerationTargetingRequest,
     TokenPairResponse,
     TwoFactorDisableRequest,
     TwoFactorSetupRequestRequest,
@@ -70,6 +72,79 @@ async def mocked_client(
 
 async def result(value: Any) -> Any:
     return await value if inspect.isawaitable(value) else value
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("asynchronous", [False, True])
+async def test_zipcode_lookup_preserves_leading_zeros_in_proxy_targeting(
+    asynchronous: bool,
+) -> None:
+    package_id = UUID("550e8400-e29b-41d4-a716-446655440001")
+    postal = {
+        "id": "00000000-0000-4000-8000-000000000004",
+        "code": "02108",
+        "country": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "code": "us",
+            "name": "United States",
+        },
+        "cities": [],
+        "regions": [],
+        "count": 12,
+    }
+    responses = [
+        httpx.Response(200, json={"count": 1, "next": None, "previous": None, "results": [postal]}),
+        httpx.Response(200, json=postal),
+        httpx.Response(
+            201,
+            json={
+                "count": 1,
+                "proxies": [
+                    {
+                        "host": "192.0.2.20",
+                        "port": 8080,
+                        "protocol": "http",
+                        "username": "synthetic-user",
+                        "password": "synthetic-password",
+                        "connection_string": "http://synthetic-user:synthetic-password@192.0.2.20:8080",
+                    }
+                ],
+            },
+        ),
+    ]
+    async with mocked_client(asynchronous, responses) as (client, requests):
+        page = await result(
+            client.locations.list_zipcodes(package_id=package_id, country_code="us", code="02108")
+        )
+        match = page.results[0]
+        assert match.id == postal["id"]
+        assert match.code == "02108"
+
+        detail = await result(client.locations.get_zipcode(match.id, package_id=package_id))
+        assert detail.code == "02108"
+        generated = await result(
+            client.proxies.generate(
+                body=GenerateProxyRequest(
+                    package_id=package_id,
+                    quantity=1,
+                    targeting=ProxyGenerationTargetingRequest(
+                        country=detail.country.code, zip_=detail.code
+                    ),
+                )
+            )
+        )
+        assert generated.count == 1
+
+        assert requests[0].url.path == "/api/v1/locations/zipcodes"
+        assert dict(requests[0].url.params) == {
+            "country__code": "us",
+            "code": "02108",
+            "package_id": str(package_id),
+        }
+        assert requests[1].url.path == f"/api/v1/locations/zipcodes/{postal['id']}"
+        assert requests[1].url.params["package_id"] == str(package_id)
+        assert requests[2].url.path == "/api/v1/proxies/generate"
+        assert json.loads(requests[2].content)["targeting"] == {"country": "us", "zip": "02108"}
 
 
 @pytest.mark.asyncio

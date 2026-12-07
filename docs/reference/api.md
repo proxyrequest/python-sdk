@@ -116,6 +116,7 @@ All methods exist on both `Client` and `AsyncClient`; async calls must be awaite
 | `renew()` | `POST /orders/{id}/renew` | `Invoice` |
 | `request_replacement()` | `POST /orders/{id}/replacement-requests` | `ReplacementResponse` |
 | `reserve()` | `POST /orders/purchase` | `PurchaseResponse` |
+| `reserve_isp_cart()` | `POST /orders/isp-cart/purchase` | `IspCartReservation` |
 | `reset_password()` | `POST /reset-password` | `ProxyPasswordResetResponse` |
 | `reset_proxy_password()` | `POST /orders/{id}/proxy-password/reset` | `ProxyPasswordResetResponse` |
 | `set_calendar_renewal()` | `PUT /orders/{id}/auto-renewal` | `AutoRenewalStatus` |

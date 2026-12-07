@@ -8,64 +8,50 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
+import datetime
 
-if TYPE_CHECKING:
-    from ..models.location_selection import LocationSelection
 
-
-T = TypeVar("T", bound="CartLine")
+T = TypeVar("T", bound="IspCartReservation")
 
 
 @_attrs_define
-class CartLine:
-    quantity: int
-    location: LocationSelection
-    operator: str | Unset = UNSET
+class IspCartReservation:
+    order_id: UUID
+    reserved_until: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.location_selection import LocationSelection
+        order_id = str(self.order_id)
 
-        quantity = self.quantity
-
-        location = self.location.to_dict()
-
-        operator = self.operator
+        reserved_until = self.reserved_until.isoformat()
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "quantity": quantity,
-                "location": location,
+                "order_id": order_id,
+                "reserved_until": reserved_until,
             }
         )
-        if operator is not UNSET:
-            field_dict["operator"] = operator
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.location_selection import LocationSelection
-
         d = dict(src_dict)
-        quantity = d.pop("quantity")
+        order_id = UUID(d.pop("order_id"))
 
-        location = LocationSelection.from_dict(d.pop("location"))
+        reserved_until = datetime.datetime.fromisoformat(d.pop("reserved_until"))
 
-        operator = d.pop("operator", UNSET)
-
-        cart_line = cls(
-            quantity=quantity,
-            location=location,
-            operator=operator,
+        isp_cart_reservation = cls(
+            order_id=order_id,
+            reserved_until=reserved_until,
         )
 
-        cart_line.additional_properties = d
-        return cart_line
+        isp_cart_reservation.additional_properties = d
+        return isp_cart_reservation
 
     @property
     def additional_keys(self) -> list[str]:

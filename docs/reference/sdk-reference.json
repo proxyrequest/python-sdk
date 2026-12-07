@@ -9,15 +9,15 @@
     "runtime": "Python 3.11 or later",
     "install": "python -m pip install proxyrequest-sdk",
     "openapi": {
-      "commit": "1d36b7a78ef677ad1b67d674505119758627e9fc",
+      "commit": "daed0bbac15a3b0e9f7aba63b0833bf3aae1da87",
       "excludedOperations": [
         "sessions_destroy",
         "sessions_list"
       ],
-      "operations": 125,
+      "operations": 126,
       "repository": "papaproxy/api",
-      "schemas": 235,
-      "sha256": "ac6996101a9cb8a3b9a02c848a6903413a854a53647abfceaa538d4aa797b59c",
+      "schemas": 240,
+      "sha256": "08a7f2daf0bf68a3f2df6c1b6733aab49c5c129440311eadad6b31ba66619096",
       "source": "openapi.yml"
     }
   },
@@ -12281,7 +12281,7 @@
           "operationId": "orders_availability_retrieve",
           "name": "get_availability",
           "summary": "Available static rental locations",
-          "description": "List visible purchasable packages, rental terms, countries, regions, cities and Mobile operators. Filter by package_id and network_class (isp, dc or mobile). Counts deduplicate endpoints and include capacity and port constraints; checkout rechecks inventory atomically.",
+          "description": "List visible purchasable packages, rental terms, countries, regions, cities and Mobile operators. Filter by package_id and network_class (isp, dc or mobile). Check a requested quantity using the purchase quote.",
           "httpMethod": "GET",
           "path": "/orders/availability",
           "signatures": [
@@ -12602,6 +12602,140 @@
           }
         },
         {
+          "operationId": "orders_isp_cart_purchase_create",
+          "name": "reserve_isp_cart",
+          "summary": "Reserve an ISP cart",
+          "description": "Reserve every rental term in one transaction. Use the returned order ID to check out or cancel the complete cart.",
+          "httpMethod": "POST",
+          "path": "/orders/isp-cart/purchase",
+          "signatures": [
+            {
+              "label": "Sync",
+              "signature": "client.orders.reserve_isp_cart(*, body: IspCartPurchaseRequest, idempotency_key: str | Unset=UNSET, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> IspCartReservation"
+            },
+            {
+              "label": "Async",
+              "signature": "await async_client.orders.reserve_isp_cart(*, body: IspCartPurchaseRequest, idempotency_key: str | Unset=UNSET, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> IspCartReservation"
+            }
+          ],
+          "variants": [
+            {
+              "name": "reserve_isp_cart_with_response",
+              "signature": "client.orders.reserve_isp_cart_with_response(*, body: IspCartPurchaseRequest, idempotency_key: str | Unset=UNSET, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> ApiResponse[IspCartReservation]",
+              "description": "Returns response status, headers, ETag and idempotency metadata with the decoded data."
+            }
+          ],
+          "parameters": [
+            {
+              "name": "idempotency_key",
+              "wireName": "Idempotency-Key",
+              "in": "header",
+              "required": false,
+              "type": "str",
+              "default": null,
+              "description": "Stable key for one logical mutation. Existing clients can send idempotency_key in the JSON body.",
+              "example": "{Idempotency-Key}",
+              "modelRefs": []
+            },
+            {
+              "name": "accept_language",
+              "wireName": "Accept-Language",
+              "in": "header",
+              "required": false,
+              "type": "str",
+              "default": "en",
+              "description": "Preferred language for human-readable API errors. Supported languages: en, ru, uk, de, it, fr, es. Regional language tags and quality weights are accepted; unsupported or omitted values use English.",
+              "example": "en",
+              "modelRefs": []
+            },
+            {
+              "name": "x_impersonate_user",
+              "wireName": "X-Impersonate-User",
+              "in": "header",
+              "required": false,
+              "type": "str",
+              "default": null,
+              "description": "Act as this reseller for this request only. Requires a superuser Static API key.",
+              "example": "{X-Impersonate-User}",
+              "modelRefs": []
+            }
+          ],
+          "body": {
+            "name": "body",
+            "required": true,
+            "type": "IspCartPurchaseRequest",
+            "description": "",
+            "modelRefs": [
+              "IspCartPurchaseRequest"
+            ]
+          },
+          "returns": {
+            "type": "IspCartReservation",
+            "description": "The resource or action result was created successfully.",
+            "modelRefs": [
+              "IspCartReservation"
+            ]
+          },
+          "errors": [
+            {
+              "status": "409",
+              "description": ""
+            },
+            {
+              "status": "400",
+              "description": "The request is malformed or violates a business rule."
+            },
+            {
+              "status": "401",
+              "description": "Authentication credentials are missing, expired, or invalid."
+            },
+            {
+              "status": "403",
+              "description": "The authenticated account cannot perform this operation."
+            }
+          ],
+          "throws": [
+            {
+              "type": "ApiError",
+              "description": "Normalized API, transport, and response processing failure.",
+              "conditions": [
+                {
+                  "kind": "ErrorKind.CONFLICT",
+                  "description": "The operation conflicts with the current resource or idempotency state."
+                },
+                {
+                  "kind": "ErrorKind.VALIDATION",
+                  "description": "The request arguments or business rules are invalid."
+                },
+                {
+                  "kind": "ErrorKind.AUTHENTICATION",
+                  "description": "Authentication credentials are missing, expired, or invalid."
+                },
+                {
+                  "kind": "ErrorKind.PERMISSION",
+                  "description": "The authenticated account cannot perform this operation."
+                },
+                {
+                  "kind": "ErrorKind.NETWORK",
+                  "description": "The request could not reach ProxyRequest."
+                },
+                {
+                  "kind": "ErrorKind.UNEXPECTED",
+                  "description": "The response could not be decoded or did not match the SDK contract."
+                }
+              ]
+            }
+          ],
+          "example": {
+            "language": "python",
+            "code": "result = client.orders.reserve_isp_cart(\n        body=models.IspCartPurchaseRequest.from_dict({'groups': [{'term_id': '550e8400-e29b-41d4-a716-446655440000', 'items': [{'quantity': 1, 'location': {'country_code': '{country_code}'}}]}], 'idempotency_key': '{idempotency_key}'}),\n    )"
+          },
+          "asyncExample": {
+            "language": "python",
+            "code": "result = await async_client.orders.reserve_isp_cart(\n        body=models.IspCartPurchaseRequest.from_dict({'groups': [{'term_id': '550e8400-e29b-41d4-a716-446655440000', 'items': [{'quantity': 1, 'location': {'country_code': '{country_code}'}}]}], 'idempotency_key': '{idempotency_key}'}),\n    )"
+          }
+        },
+        {
           "operationId": "orders_products_retrieve",
           "name": "list_products",
           "summary": "Available proxy products",
@@ -12846,7 +12980,7 @@
           "operationId": "orders_purchase_quote_create",
           "name": "quote_purchase",
           "summary": "Quote a static rental selection",
-          "description": "Calculate one all-units quantity tier across all items in one package and term without reserving or charging. Overlapping geographic and operator scopes cannot double-count inventory. Supports the compatible single-location form. Proxy location is separate from billing country.",
+          "description": "Calculate country-specific ISP prices or the applicable all-units quantity tier across items in one package and term without reserving or charging. Overlapping geographic and operator scopes cannot double-count inventory. Cart items that exceed matching inventory return 400 with code insufficient_stock. Supports the compatible single-location form. Proxy location is separate from billing country.",
           "httpMethod": "POST",
           "path": "/orders/purchase/quote",
           "signatures": [
@@ -19037,15 +19171,6 @@
           "modelRefs": []
         },
         {
-          "name": "available",
-          "type": "int",
-          "required": true,
-          "default": null,
-          "description": "",
-          "enum": null,
-          "modelRefs": []
-        },
-        {
           "name": "terms",
           "type": "list[RentalTermOption]",
           "required": true,
@@ -19211,42 +19336,6 @@
       "kind": "enum",
       "description": "",
       "fields": []
-    },
-    {
-      "name": "CartLine",
-      "kind": "class",
-      "description": "",
-      "fields": [
-        {
-          "name": "quantity",
-          "type": "int",
-          "required": true,
-          "default": null,
-          "description": "",
-          "enum": null,
-          "modelRefs": []
-        },
-        {
-          "name": "location",
-          "type": "LocationSelection",
-          "required": true,
-          "default": null,
-          "description": "",
-          "enum": null,
-          "modelRefs": [
-            "LocationSelection"
-          ]
-        },
-        {
-          "name": "operator",
-          "type": "str",
-          "required": false,
-          "default": null,
-          "description": "",
-          "enum": null,
-          "modelRefs": []
-        }
-      ]
     },
     {
       "name": "CartLineRequest",
@@ -19834,6 +19923,40 @@
           "required": false,
           "default": null,
           "description": "Native-language name of the country as it appears in the source data. Deutschland Français",
+          "enum": null,
+          "modelRefs": []
+        }
+      ]
+    },
+    {
+      "name": "CountryRetailPrice",
+      "kind": "class",
+      "description": "",
+      "fields": [
+        {
+          "name": "country_code",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "purchase_price_cents",
+          "type": "int",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "renewal_price_cents",
+          "type": "int",
+          "required": true,
+          "default": null,
+          "description": "",
           "enum": null,
           "modelRefs": []
         }
@@ -22802,6 +22925,85 @@
       "fields": []
     },
     {
+      "name": "IspCartGroupRequest",
+      "kind": "class",
+      "description": "",
+      "fields": [
+        {
+          "name": "term_id",
+          "type": "UUID",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "items",
+          "type": "list[CartLineRequest]",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": [
+            "CartLineRequest"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IspCartPurchaseRequest",
+      "kind": "class",
+      "description": "",
+      "fields": [
+        {
+          "name": "groups",
+          "type": "list[IspCartGroupRequest]",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": [
+            "IspCartGroupRequest"
+          ]
+        },
+        {
+          "name": "idempotency_key",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        }
+      ]
+    },
+    {
+      "name": "IspCartReservation",
+      "kind": "class",
+      "description": "",
+      "fields": [
+        {
+          "name": "order_id",
+          "type": "UUID",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "reserved_until",
+          "type": "datetime.datetime",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        }
+      ]
+    },
+    {
       "name": "KindEnum",
       "kind": "enum",
       "description": "",
@@ -23028,15 +23230,6 @@
         {
           "name": "label",
           "type": "str",
-          "required": true,
-          "default": null,
-          "description": "",
-          "enum": null,
-          "modelRefs": []
-        },
-        {
-          "name": "count",
-          "type": "int",
           "required": true,
           "default": null,
           "description": "",
@@ -27728,6 +27921,51 @@
       ]
     },
     {
+      "name": "QuotedCartLine",
+      "kind": "class",
+      "description": "",
+      "fields": [
+        {
+          "name": "quantity",
+          "type": "int",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "location",
+          "type": "LocationSelection",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": [
+            "LocationSelection"
+          ]
+        },
+        {
+          "name": "operator",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "unit_price_cents",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        }
+      ]
+    },
+    {
       "name": "ReasonEnum",
       "kind": "enum",
       "description": "",
@@ -28772,6 +29010,17 @@
           "description": "",
           "enum": null,
           "modelRefs": []
+        },
+        {
+          "name": "country_prices",
+          "type": "list[CountryRetailPrice]",
+          "required": false,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": [
+            "CountryRetailPrice"
+          ]
         }
       ]
     },
@@ -28816,6 +29065,40 @@
       "kind": "enum",
       "description": "",
       "fields": []
+    },
+    {
+      "name": "RentalPriceTier",
+      "kind": "class",
+      "description": "",
+      "fields": [
+        {
+          "name": "min_quantity",
+          "type": "int",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "purchase_price_cents",
+          "type": "int",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "renewal_price_cents",
+          "type": "int",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        }
+      ]
     },
     {
       "name": "RentalQuote",
@@ -28981,13 +29264,13 @@
         },
         {
           "name": "items",
-          "type": "list[CartLine]",
+          "type": "list[QuotedCartLine]",
           "required": false,
           "default": null,
           "description": "",
           "enum": null,
           "modelRefs": [
-            "CartLine"
+            "QuotedCartLine"
           ]
         },
         {
@@ -29090,40 +29373,26 @@
           "modelRefs": []
         },
         {
-          "name": "available",
-          "type": "int",
-          "required": true,
-          "default": null,
-          "description": "",
-          "enum": null,
-          "modelRefs": []
-        },
-        {
           "name": "price_tiers",
-          "type": "list[RentalTermOptionPriceTiersItem]",
+          "type": "list[RentalPriceTier]",
           "required": true,
           "default": null,
           "description": "",
           "enum": null,
           "modelRefs": [
-            "RentalTermOptionPriceTiersItem"
+            "RentalPriceTier"
           ]
-        }
-      ]
-    },
-    {
-      "name": "RentalTermOptionPriceTiersItem",
-      "kind": "map",
-      "description": "",
-      "fields": [
+        },
         {
-          "name": "[key: str]",
-          "type": "Any",
+          "name": "country_prices",
+          "type": "list[CountryRetailPrice]",
           "required": false,
           "default": null,
-          "description": "Arbitrary additional property.",
+          "description": "",
           "enum": null,
-          "modelRefs": []
+          "modelRefs": [
+            "CountryRetailPrice"
+          ]
         }
       ]
     },

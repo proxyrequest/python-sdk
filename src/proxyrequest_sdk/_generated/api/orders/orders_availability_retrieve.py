@@ -175,8 +175,8 @@ def sync_detailed(
     """Available static rental locations
 
      List visible purchasable packages, rental terms, countries, regions, cities and Mobile operators.
-    Filter by package_id and network_class (isp, dc or mobile). Counts deduplicate endpoints and include
-    capacity and port constraints; checkout rechecks inventory atomically.
+    Filter by package_id and network_class (isp, dc or mobile). Check a requested quantity using the
+    purchase quote.
 
     Args:
         allocation_mode (OrdersAvailabilityRetrieveAllocationMode | Unset):
@@ -241,8 +241,8 @@ def sync(
     """Available static rental locations
 
      List visible purchasable packages, rental terms, countries, regions, cities and Mobile operators.
-    Filter by package_id and network_class (isp, dc or mobile). Counts deduplicate endpoints and include
-    capacity and port constraints; checkout rechecks inventory atomically.
+    Filter by package_id and network_class (isp, dc or mobile). Check a requested quantity using the
+    purchase quote.
 
     Args:
         allocation_mode (OrdersAvailabilityRetrieveAllocationMode | Unset):
@@ -301,8 +301,8 @@ async def asyncio_detailed(
     """Available static rental locations
 
      List visible purchasable packages, rental terms, countries, regions, cities and Mobile operators.
-    Filter by package_id and network_class (isp, dc or mobile). Counts deduplicate endpoints and include
-    capacity and port constraints; checkout rechecks inventory atomically.
+    Filter by package_id and network_class (isp, dc or mobile). Check a requested quantity using the
+    purchase quote.
 
     Args:
         allocation_mode (OrdersAvailabilityRetrieveAllocationMode | Unset):
@@ -365,8 +365,8 @@ async def asyncio(
     """Available static rental locations
 
      List visible purchasable packages, rental terms, countries, regions, cities and Mobile operators.
-    Filter by package_id and network_class (isp, dc or mobile). Counts deduplicate endpoints and include
-    capacity and port constraints; checkout rechecks inventory atomically.
+    Filter by package_id and network_class (isp, dc or mobile). Check a requested quantity using the
+    purchase quote.
 
     Args:
         allocation_mode (OrdersAvailabilityRetrieveAllocationMode | Unset):

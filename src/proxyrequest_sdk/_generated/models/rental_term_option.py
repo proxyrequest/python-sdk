@@ -9,11 +9,13 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.duration_kind_enum import DurationKindEnum
+from ..types import UNSET, Unset
 from typing import cast
 from uuid import UUID
 
 if TYPE_CHECKING:
-    from ..models.rental_term_option_price_tiers_item import RentalTermOptionPriceTiersItem
+    from ..models.country_retail_price import CountryRetailPrice
+    from ..models.rental_price_tier import RentalPriceTier
 
 
 T = TypeVar("T", bound="RentalTermOption")
@@ -30,12 +32,13 @@ class RentalTermOption:
     duration_value: int
     network_class: str
     allocation_mode: str
-    available: int
-    price_tiers: list[RentalTermOptionPriceTiersItem]
+    price_tiers: list[RentalPriceTier]
+    country_prices: list[CountryRetailPrice] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.rental_term_option_price_tiers_item import RentalTermOptionPriceTiersItem
+        from ..models.country_retail_price import CountryRetailPrice
+        from ..models.rental_price_tier import RentalPriceTier
 
         id = str(self.id)
 
@@ -53,12 +56,17 @@ class RentalTermOption:
 
         allocation_mode = self.allocation_mode
 
-        available = self.available
-
         price_tiers = []
         for price_tiers_item_data in self.price_tiers:
             price_tiers_item = price_tiers_item_data.to_dict()
             price_tiers.append(price_tiers_item)
+
+        country_prices: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.country_prices, Unset):
+            country_prices = []
+            for country_prices_item_data in self.country_prices:
+                country_prices_item = country_prices_item_data.to_dict()
+                country_prices.append(country_prices_item)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -72,16 +80,18 @@ class RentalTermOption:
                 "duration_value": duration_value,
                 "network_class": network_class,
                 "allocation_mode": allocation_mode,
-                "available": available,
                 "price_tiers": price_tiers,
             }
         )
+        if country_prices is not UNSET:
+            field_dict["country_prices"] = country_prices
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rental_term_option_price_tiers_item import RentalTermOptionPriceTiersItem
+        from ..models.country_retail_price import CountryRetailPrice
+        from ..models.rental_price_tier import RentalPriceTier
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -100,14 +110,21 @@ class RentalTermOption:
 
         allocation_mode = d.pop("allocation_mode")
 
-        available = d.pop("available")
-
         price_tiers = []
         _price_tiers = d.pop("price_tiers")
         for price_tiers_item_data in _price_tiers:
-            price_tiers_item = RentalTermOptionPriceTiersItem.from_dict(price_tiers_item_data)
+            price_tiers_item = RentalPriceTier.from_dict(price_tiers_item_data)
 
             price_tiers.append(price_tiers_item)
+
+        _country_prices = d.pop("country_prices", UNSET)
+        country_prices: list[CountryRetailPrice] | Unset = UNSET
+        if _country_prices is not UNSET:
+            country_prices = []
+            for country_prices_item_data in _country_prices:
+                country_prices_item = CountryRetailPrice.from_dict(country_prices_item_data)
+
+                country_prices.append(country_prices_item)
 
         rental_term_option = cls(
             id=id,
@@ -118,8 +135,8 @@ class RentalTermOption:
             duration_value=duration_value,
             network_class=network_class,
             allocation_mode=allocation_mode,
-            available=available,
             price_tiers=price_tiers,
+            country_prices=country_prices,
         )
 
         rental_term_option.additional_properties = d

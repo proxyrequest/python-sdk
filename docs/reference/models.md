@@ -17,7 +17,6 @@ Models use snake_case attributes and provide `to_dict()` / `from_dict()` helpers
 - `BandwidthPlan`
 - `BandwidthPurchase`
 - `BlankEnum`
-- `CartLine`
 - `CartLineRequest`
 - `CatalogOffer`
 - `CatalogPage`
@@ -31,6 +30,7 @@ Models use snake_case attributes and provide `to_dict()` / `from_dict()` helpers
 - `ConnectionsResponse`
 - `Continent`
 - `Country`
+- `CountryRetailPrice`
 - `Coupon`
 - `CouponCalculatePriceRequest`
 - `CouponCreateRequest`
@@ -74,6 +74,9 @@ Models use snake_case attributes and provide `to_dict()` / `from_dict()` helpers
 - `InvoiceShort`
 - `InvoiceStatusEnum` — * `pending` - Pending * `paid` - Paid * `unpaid` - Unpaid * `error` - Error
 - `InvoiceTypeEnum` — * `static` - Static * `residential` - Residential * `balance` - Balance
+- `IspCartGroupRequest`
+- `IspCartPurchaseRequest`
+- `IspCartReservation`
 - `KindEnum` — * `purchase` - purchase * `renewal` - renewal
 - `KycProviderEnum` — * `sumsub` - sumsub * `stripe` - stripe * `veriff` - veriff * `idenfy` - idenfy * `jumio` - jumio * `trulioo` - trulioo
 - `LanguageEnum` — * `en` - EN * `de` - DE * `fr` - FR * `it` - IT * `ru` - RU
@@ -169,6 +172,7 @@ Models use snake_case attributes and provide `to_dict()` / `from_dict()` helpers
 - `PurchaseMutationRequest`
 - `PurchaseQuoteResponse`
 - `PurchaseResponse`
+- `QuotedCartLine`
 - `ReasonEnum` — * `not_working` - not_working * `slow_speed` - slow_speed * `blocked` - blocked * `other` - other
 - `RecoverPasswordRequest` — Password recovery with enhanced security and comprehensive error handling.
 - `Region`
@@ -183,6 +187,7 @@ Models use snake_case attributes and provide `to_dict()` / `from_dict()` helpers
 - `RentalDetailTerm`
 - `RentalGateway`
 - `RentalGatewayProtocolEnum` — * `http` - http * `socks5` - socks5
+- `RentalPriceTier`
 - `RentalQuote`
 - `RentalTermOption`
 - `ReplacementItem`

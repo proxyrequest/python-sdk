@@ -112,9 +112,11 @@ def sync_detailed(
 ]:
     """Quote a static rental selection
 
-     Calculate one all-units quantity tier across all items in one package and term without reserving or
-    charging. Overlapping geographic and operator scopes cannot double-count inventory. Supports the
-    compatible single-location form. Proxy location is separate from billing country.
+     Calculate country-specific ISP prices or the applicable all-units quantity tier across items in one
+    package and term without reserving or charging. Overlapping geographic and operator scopes cannot
+    double-count inventory. Cart items that exceed matching inventory return 400 with code
+    insufficient_stock. Supports the compatible single-location form. Proxy location is separate from
+    billing country.
 
     Args:
         accept_language (str | Unset):  Defaults to the client language.
@@ -157,9 +159,11 @@ def sync(
 ):
     """Quote a static rental selection
 
-     Calculate one all-units quantity tier across all items in one package and term without reserving or
-    charging. Overlapping geographic and operator scopes cannot double-count inventory. Supports the
-    compatible single-location form. Proxy location is separate from billing country.
+     Calculate country-specific ISP prices or the applicable all-units quantity tier across items in one
+    package and term without reserving or charging. Overlapping geographic and operator scopes cannot
+    double-count inventory. Cart items that exceed matching inventory return 400 with code
+    insufficient_stock. Supports the compatible single-location form. Proxy location is separate from
+    billing country.
 
     Args:
         accept_language (str | Unset):  Defaults to the client language.
@@ -196,9 +200,11 @@ async def asyncio_detailed(
 ]:
     """Quote a static rental selection
 
-     Calculate one all-units quantity tier across all items in one package and term without reserving or
-    charging. Overlapping geographic and operator scopes cannot double-count inventory. Supports the
-    compatible single-location form. Proxy location is separate from billing country.
+     Calculate country-specific ISP prices or the applicable all-units quantity tier across items in one
+    package and term without reserving or charging. Overlapping geographic and operator scopes cannot
+    double-count inventory. Cart items that exceed matching inventory return 400 with code
+    insufficient_stock. Supports the compatible single-location form. Proxy location is separate from
+    billing country.
 
     Args:
         accept_language (str | Unset):  Defaults to the client language.
@@ -239,9 +245,11 @@ async def asyncio(
 ):
     """Quote a static rental selection
 
-     Calculate one all-units quantity tier across all items in one package and term without reserving or
-    charging. Overlapping geographic and operator scopes cannot double-count inventory. Supports the
-    compatible single-location form. Proxy location is separate from billing country.
+     Calculate country-specific ISP prices or the applicable all-units quantity tier across items in one
+    package and term without reserving or charging. Overlapping geographic and operator scopes cannot
+    double-count inventory. Cart items that exceed matching inventory return 400 with code
+    insufficient_stock. Supports the compatible single-location form. Proxy location is separate from
+    billing country.
 
     Args:
         accept_language (str | Unset):  Defaults to the client language.

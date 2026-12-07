@@ -21,7 +21,6 @@ T = TypeVar("T", bound="AvailabilityResponse")
 @_attrs_define
 class AvailabilityResponse:
     currency: str
-    available: int
     terms: list[RentalTermOption]
     countries: list[LocationOption]
     regions: list[LocationOption]
@@ -34,8 +33,6 @@ class AvailabilityResponse:
         from ..models.rental_term_option import RentalTermOption
 
         currency = self.currency
-
-        available = self.available
 
         terms = []
         for terms_item_data in self.terms:
@@ -67,7 +64,6 @@ class AvailabilityResponse:
         field_dict.update(
             {
                 "currency": currency,
-                "available": available,
                 "terms": terms,
                 "countries": countries,
                 "regions": regions,
@@ -85,8 +81,6 @@ class AvailabilityResponse:
 
         d = dict(src_dict)
         currency = d.pop("currency")
-
-        available = d.pop("available")
 
         terms = []
         _terms = d.pop("terms")
@@ -125,7 +119,6 @@ class AvailabilityResponse:
 
         availability_response = cls(
             currency=currency,
-            available=available,
             terms=terms,
             countries=countries,
             regions=regions,

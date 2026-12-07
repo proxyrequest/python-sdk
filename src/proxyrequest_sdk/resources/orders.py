@@ -12,6 +12,8 @@ from .._generated.models.catalog_page import CatalogPage
 from .._generated.models.checkout_quote import CheckoutQuote
 from .._generated.models.intent_request import IntentRequest
 from .._generated.models.invoice import Invoice
+from .._generated.models.isp_cart_purchase_request import IspCartPurchaseRequest
+from .._generated.models.isp_cart_reservation import IspCartReservation
 from .._generated.models.order import Order
 from .._generated.models.order_detailed import OrderDetailed
 from .._generated.models.orders_availability_retrieve_allocation_mode import (
@@ -68,6 +70,9 @@ from .._generated.api.orders import (
     orders_replacement_requests_create as _orders_replacement_requests_create,
 )
 from .._generated.api.orders import orders_purchase_create as _orders_purchase_create
+from .._generated.api.orders import (
+    orders_isp_cart_purchase_create as _orders_isp_cart_purchase_create,
+)
 from .._generated.api.orders import reset_password_create as _reset_password_create
 from .._generated.api.orders import (
     orders_proxy_password_reset_create as _orders_proxy_password_reset_create,
@@ -808,6 +813,48 @@ class OrdersResource:
             ApiResponse[PurchaseResponse],
             self._client._call_with_response(
                 _orders_purchase_create.sync_detailed,
+                _idempotent=True,
+                body=body,
+                idempotency_key=idempotency_key,
+                accept_language=accept_language,
+                x_impersonate_user=impersonate_user_id,
+            ),
+        )
+
+    def reserve_isp_cart(
+        self,
+        *,
+        body: IspCartPurchaseRequest,
+        idempotency_key: str | Unset = UNSET,
+        accept_language: str | Unset = UNSET,
+        impersonate_user_id: str | Unset = UNSET,
+    ) -> IspCartReservation:
+        """Reserve an ISP cart"""
+        return cast(
+            IspCartReservation,
+            self._client._call(
+                _orders_isp_cart_purchase_create.sync_detailed,
+                _idempotent=True,
+                body=body,
+                idempotency_key=idempotency_key,
+                accept_language=accept_language,
+                x_impersonate_user=impersonate_user_id,
+            ),
+        )
+
+    def reserve_isp_cart_with_response(
+        self,
+        *,
+        body: IspCartPurchaseRequest,
+        idempotency_key: str | Unset = UNSET,
+        accept_language: str | Unset = UNSET,
+        impersonate_user_id: str | Unset = UNSET,
+    ) -> ApiResponse[IspCartReservation]:
+        """Reserve an ISP cart; include response metadata."""
+        return cast(
+            ApiResponse[IspCartReservation],
+            self._client._call_with_response(
+                _orders_isp_cart_purchase_create.sync_detailed,
                 _idempotent=True,
                 body=body,
                 idempotency_key=idempotency_key,
@@ -1709,6 +1756,48 @@ class AsyncOrdersResource:
             ApiResponse[PurchaseResponse],
             await self._client._call_with_response(
                 _orders_purchase_create.asyncio_detailed,
+                _idempotent=True,
+                body=body,
+                idempotency_key=idempotency_key,
+                accept_language=accept_language,
+                x_impersonate_user=impersonate_user_id,
+            ),
+        )
+
+    async def reserve_isp_cart(
+        self,
+        *,
+        body: IspCartPurchaseRequest,
+        idempotency_key: str | Unset = UNSET,
+        accept_language: str | Unset = UNSET,
+        impersonate_user_id: str | Unset = UNSET,
+    ) -> IspCartReservation:
+        """Reserve an ISP cart"""
+        return cast(
+            IspCartReservation,
+            await self._client._call(
+                _orders_isp_cart_purchase_create.asyncio_detailed,
+                _idempotent=True,
+                body=body,
+                idempotency_key=idempotency_key,
+                accept_language=accept_language,
+                x_impersonate_user=impersonate_user_id,
+            ),
+        )
+
+    async def reserve_isp_cart_with_response(
+        self,
+        *,
+        body: IspCartPurchaseRequest,
+        idempotency_key: str | Unset = UNSET,
+        accept_language: str | Unset = UNSET,
+        impersonate_user_id: str | Unset = UNSET,
+    ) -> ApiResponse[IspCartReservation]:
+        """Reserve an ISP cart; include response metadata."""
+        return cast(
+            ApiResponse[IspCartReservation],
+            await self._client._call_with_response(
+                _orders_isp_cart_purchase_create.asyncio_detailed,
                 _idempotent=True,
                 body=body,
                 idempotency_key=idempotency_key,

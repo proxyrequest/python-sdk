@@ -19,7 +19,6 @@ class LocationOption:
     id: str
     value: str
     label: str
-    count: int
     region_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -30,8 +29,6 @@ class LocationOption:
 
         label = self.label
 
-        count = self.count
-
         region_id = self.region_id
 
         field_dict: dict[str, Any] = {}
@@ -41,7 +38,6 @@ class LocationOption:
                 "id": id,
                 "value": value,
                 "label": label,
-                "count": count,
             }
         )
         if region_id is not UNSET:
@@ -58,15 +54,12 @@ class LocationOption:
 
         label = d.pop("label")
 
-        count = d.pop("count")
-
         region_id = d.pop("region_id", UNSET)
 
         location_option = cls(
             id=id,
             value=value,
             label=label,
-            count=count,
             region_id=region_id,
         )
 

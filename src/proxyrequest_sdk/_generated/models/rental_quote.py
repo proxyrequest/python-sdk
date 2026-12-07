@@ -14,8 +14,8 @@ from typing import cast
 from uuid import UUID
 
 if TYPE_CHECKING:
-    from ..models.cart_line import CartLine
     from ..models.location_selection import LocationSelection
+    from ..models.quoted_cart_line import QuotedCartLine
 
 
 T = TypeVar("T", bound="RentalQuote")
@@ -41,14 +41,14 @@ class RentalQuote:
     tier_id: UUID | Unset = UNSET
     min_quantity: int | Unset = UNSET
     unit_price_cents: int | Unset = UNSET
-    items: list[CartLine] | Unset = UNSET
+    items: list[QuotedCartLine] | Unset = UNSET
     offer_id: UUID | Unset = UNSET
     endpoint_ids: list[UUID] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.cart_line import CartLine
         from ..models.location_selection import LocationSelection
+        from ..models.quoted_cart_line import QuotedCartLine
 
         version = self.version
 
@@ -144,8 +144,8 @@ class RentalQuote:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cart_line import CartLine
         from ..models.location_selection import LocationSelection
+        from ..models.quoted_cart_line import QuotedCartLine
 
         d = dict(src_dict)
         version = d.pop("version")
@@ -193,11 +193,11 @@ class RentalQuote:
         unit_price_cents = d.pop("unit_price_cents", UNSET)
 
         _items = d.pop("items", UNSET)
-        items: list[CartLine] | Unset = UNSET
+        items: list[QuotedCartLine] | Unset = UNSET
         if _items is not UNSET:
             items = []
             for items_item_data in _items:
-                items_item = CartLine.from_dict(items_item_data)
+                items_item = QuotedCartLine.from_dict(items_item_data)
 
                 items.append(items_item)
 

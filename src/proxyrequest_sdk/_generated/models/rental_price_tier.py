@@ -9,27 +9,52 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 
-T = TypeVar("T", bound="RentalTermOptionPriceTiersItem")
+T = TypeVar("T", bound="RentalPriceTier")
 
 
 @_attrs_define
-class RentalTermOptionPriceTiersItem:
+class RentalPriceTier:
+    min_quantity: int
+    purchase_price_cents: int
+    renewal_price_cents: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        min_quantity = self.min_quantity
+
+        purchase_price_cents = self.purchase_price_cents
+
+        renewal_price_cents = self.renewal_price_cents
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
+        field_dict.update(
+            {
+                "min_quantity": min_quantity,
+                "purchase_price_cents": purchase_price_cents,
+                "renewal_price_cents": renewal_price_cents,
+            }
+        )
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        rental_term_option_price_tiers_item = cls()
+        min_quantity = d.pop("min_quantity")
 
-        rental_term_option_price_tiers_item.additional_properties = d
-        return rental_term_option_price_tiers_item
+        purchase_price_cents = d.pop("purchase_price_cents")
+
+        renewal_price_cents = d.pop("renewal_price_cents")
+
+        rental_price_tier = cls(
+            min_quantity=min_quantity,
+            purchase_price_cents=purchase_price_cents,
+            renewal_price_cents=renewal_price_cents,
+        )
+
+        rental_price_tier.additional_properties = d
+        return rental_price_tier
 
     @property
     def additional_keys(self) -> list[str]:
