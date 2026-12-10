@@ -61,6 +61,7 @@ class RentalDetail:
     proxy_password: str | Unset = UNSET
     mobile: bool | Unset = UNSET
     gateways: list[RentalGateway] | Unset = UNSET
+    independent_credentials: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -153,6 +154,8 @@ class RentalDetail:
                 gateways_item = gateways_item_data.to_dict()
                 gateways.append(gateways_item)
 
+        independent_credentials = self.independent_credentials
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -195,6 +198,8 @@ class RentalDetail:
             field_dict["mobile"] = mobile
         if gateways is not UNSET:
             field_dict["gateways"] = gateways
+        if independent_credentials is not UNSET:
+            field_dict["independent_credentials"] = independent_credentials
 
         return field_dict
 
@@ -326,6 +331,8 @@ class RentalDetail:
 
                 gateways.append(gateways_item)
 
+        independent_credentials = d.pop("independent_credentials", UNSET)
+
         rental_detail = cls(
             count=count,
             next_=next_,
@@ -354,6 +361,7 @@ class RentalDetail:
             proxy_password=proxy_password,
             mobile=mobile,
             gateways=gateways,
+            independent_credentials=independent_credentials,
         )
 
         rental_detail.additional_properties = d

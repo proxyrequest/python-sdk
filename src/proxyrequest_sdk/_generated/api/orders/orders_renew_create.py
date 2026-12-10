@@ -153,8 +153,8 @@ def sync_detailed(
 ]:
     """Renew an order
 
-     Create an invoice on this order for selected IPs or all eligible IPs. The idempotency key prevents
-    repeated charges.
+     Create an invoice for the selected or all eligible IPs. An administrator can record external payment
+    with invoice.gateway=manual, invoice.status=paid, the quoted expected_total and an idempotency key.
 
     Args:
         id (UUID):
@@ -206,8 +206,8 @@ def sync(
 ):
     """Renew an order
 
-     Create an invoice on this order for selected IPs or all eligible IPs. The idempotency key prevents
-    repeated charges.
+     Create an invoice for the selected or all eligible IPs. An administrator can record external payment
+    with invoice.gateway=manual, invoice.status=paid, the quoted expected_total and an idempotency key.
 
     Args:
         id (UUID):
@@ -253,8 +253,8 @@ async def asyncio_detailed(
 ]:
     """Renew an order
 
-     Create an invoice on this order for selected IPs or all eligible IPs. The idempotency key prevents
-    repeated charges.
+     Create an invoice for the selected or all eligible IPs. An administrator can record external payment
+    with invoice.gateway=manual, invoice.status=paid, the quoted expected_total and an idempotency key.
 
     Args:
         id (UUID):
@@ -304,8 +304,8 @@ async def asyncio(
 ):
     """Renew an order
 
-     Create an invoice on this order for selected IPs or all eligible IPs. The idempotency key prevents
-    repeated charges.
+     Create an invoice for the selected or all eligible IPs. An administrator can record external payment
+    with invoice.gateway=manual, invoice.status=paid, the quoted expected_total and an idempotency key.
 
     Args:
         id (UUID):

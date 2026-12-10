@@ -7,14 +7,16 @@ import httpx
 import pytest
 from test_backend_compatibility import FIXTURES, mocked_client, result
 
-from proxyrequest_sdk import ApiError
+from proxyrequest_sdk import UNSET, ApiError
 from proxyrequest_sdk.models import (
     CartLineRequest,
     InvoiceCreateRequestGatewayEnum,
+    InvoiceCreateRequestStatusEnum,
     IspCartGroupRequest,
     IspCartPurchaseRequest,
     IspCartReservation,
     LocationSelectionRequest,
+    PasswordModeEnum,
     PurchaseMutationRequest,
     RenewalCheckoutRequest,
     RenewalRequestRequest,
@@ -29,6 +31,8 @@ OFFER = UUID("550e8400-e29b-41d4-a716-446655440003")
 ENDPOINT = UUID("550e8400-e29b-41d4-a716-446655440004")
 INVOICE = UUID("550e8400-e29b-41d4-a716-446655440005")
 WALLET = InvoiceCreateRequestGatewayEnum.WALLET
+MANUAL = InvoiceCreateRequestGatewayEnum.MANUAL
+PAID = InvoiceCreateRequestStatusEnum.PAID
 DATE = "2026-11-26T11:00:00Z"
 SNAPSHOT = {
     "version": 2,
@@ -85,6 +89,8 @@ async def test_isp_cart_reserves_multiple_terms_with_one_key(asynchronous: bool)
         assert isinstance(response.data, IspCartReservation)
         assert response.data.order_id == ORDER
         assert response.data.reserved_until.isoformat() == "2026-11-26T11:00:00+00:00"
+        assert response.data.orders is UNSET
+        assert response.data.independent_credentials is UNSET
 
         different_cart = IspCartPurchaseRequest(groups=body.groups[:1], idempotency_key=key)
         with pytest.raises(ApiError) as captured:
@@ -110,6 +116,83 @@ async def test_isp_cart_reserves_multiple_terms_with_one_key(asynchronous: bool)
                 },
             ],
             "idempotency_key": key,
+        }
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("asynchronous", [False, True])
+@pytest.mark.parametrize("password_mode", [PasswordModeEnum.UNIQUE, PasswordModeEnum.SHARED])
+async def test_isp_reservation_and_paid_checkout_with_selected_password_mode(
+    asynchronous: bool,
+    password_mode: PasswordModeEnum,
+) -> None:
+    independent = password_mode is PasswordModeEnum.UNIQUE
+    reservation = {
+        "order_id": str(ORDER),
+        "reserved_until": DATE,
+        "independent_credentials": independent,
+        "orders": [
+            {
+                "order_id": str(ORDER),
+                "term_id": str(TERM),
+                "quantity": 2,
+                "items": [
+                    {
+                        "quantity": 2,
+                        "location": {"country_code": "us"},
+                        "unit_price_cents": 150,
+                    }
+                ],
+            }
+        ],
+    }
+    responses = [
+        httpx.Response(201, json=reservation),
+        httpx.Response(201, json=FIXTURES["invoice_full"]),
+    ]
+    body = IspCartPurchaseRequest(
+        groups=[
+            IspCartGroupRequest(
+                term_id=TERM,
+                items=[
+                    CartLineRequest(
+                        quantity=2, location=LocationSelectionRequest(country_code="us")
+                    )
+                ],
+            ),
+        ],
+        idempotency_key="reserve-cart",
+        independent_credentials=independent,
+    )
+    async with mocked_client(asynchronous, responses) as (client, requests):
+        reserved = await result(client.orders.reserve_isp_cart(body=body))
+        assert reserved.order_id == ORDER
+        assert reserved.independent_credentials is independent
+        order = reserved.orders[0]
+        assert (order.order_id, order.term_id, order.quantity) == (ORDER, TERM, 2)
+        assert order.items[0].location.country_code == "us"
+        assert order.items[0].unit_price_cents == 150
+
+        await result(
+            client.orders.checkout(
+                reserved.order_id,
+                body=StaticCheckoutRequest(
+                    gateway=MANUAL,
+                    status=PAID,
+                    password_mode=password_mode,
+                    expected_total=300,
+                ),
+                idempotency_key="checkout-cart",
+            )
+        )
+        assert json.loads(requests[0].content)["independent_credentials"] is independent
+        assert requests[1].url.path == f"/api/v1/orders/{ORDER}/checkout"
+        assert requests[1].headers["Idempotency-Key"] == "checkout-cart"
+        assert json.loads(requests[1].content) == {
+            "gateway": "manual",
+            "status": "paid",
+            "password_mode": password_mode.value,
+            "expected_total": 300,
         }
 
 
@@ -185,6 +268,7 @@ async def test_static_rental_read_export_and_renew(asynchronous: bool) -> None:
                         "assignment_id": str(ENDPOINT),
                         "source_ip": "192.0.2.20",
                         "host": "192.0.2.20",
+                        "country_code": "us",
                         "http_port": 8080,
                         "socks_port": 1080,
                         "state": "active",
@@ -213,6 +297,7 @@ async def test_static_rental_read_export_and_renew(asynchronous: bool) -> None:
         "reserved_until": None,
         "terms": [],
         "invoices": [],
+        "independent_credentials": True,
         "credential_mode": "per_endpoint",
         "capabilities": {"suspend": True},
     }
@@ -223,13 +308,22 @@ async def test_static_rental_read_export_and_renew(asynchronous: bool) -> None:
         httpx.Response(200, text="", headers={"Content-Type": "text/plain; charset=utf-8"}),
         httpx.Response(
             200,
-            json={"total": 50, "currency": "USD", "endpoint_ids": [str(ENDPOINT)], "quantity": 1},
+            json={
+                "total": 50,
+                "currency": "USD",
+                "endpoint_ids": [str(ENDPOINT)],
+                "quantity": 1,
+                "extended_until": "2026-12-15T12:30:00Z",
+                "extended_until_latest": "2026-12-16T12:30:00Z",
+            },
         ),
         httpx.Response(201, json=FIXTURES["invoice_full"]),
     ]
     async with mocked_client(asynchronous, responses) as (client, requests):
         order = await result(client.orders.get_rental(ORDER, limit=1))
+        assert order.independent_credentials is True
         assert order.results[0].ready
+        assert order.results[0].connections[0].country_code == "us"
         assert order.results[0].connections[0].socks_port == 1080
         exported = await result(
             client.static_proxies.export_urls_with_response(
@@ -239,7 +333,7 @@ async def test_static_rental_read_export_and_renew(asynchronous: bool) -> None:
         )
         assert exported.data == lines
         assert await result(client.static_proxies.export_urls(order_id=ORDER)) == ""
-        billing = RenewalCheckoutRequest(gateway=WALLET)
+        billing = RenewalCheckoutRequest(gateway=MANUAL, status=PAID)
         quote = await result(
             client.orders.quote_renewal(
                 ORDER,
@@ -248,6 +342,8 @@ async def test_static_rental_read_export_and_renew(asynchronous: bool) -> None:
                 ),
             )
         )
+        assert quote.extended_until.isoformat() == "2026-12-15T12:30:00+00:00"
+        assert quote.extended_until_latest.isoformat() == "2026-12-16T12:30:00+00:00"
         renewal = RenewalRequestRequest(
             term_id=TERM,
             invoice=billing,
@@ -259,7 +355,10 @@ async def test_static_rental_read_export_and_renew(asynchronous: bool) -> None:
         assert requests[1].url.params["order_id"] == str(ORDER)
         assert requests[1].url.params["protocol"] == "socks5"
         assert requests[4].headers["Idempotency-Key"] == "renew"
-        assert json.loads(requests[4].content)["endpoint_ids"] == [str(ENDPOINT)]
+        renewal_body = json.loads(requests[4].content)
+        assert renewal_body["endpoint_ids"] == [str(ENDPOINT)]
+        assert renewal_body["invoice"] == {"gateway": "manual", "status": "paid"}
+        assert renewal_body["expected_total"] == 50
 
 
 @pytest.mark.asyncio
@@ -267,8 +366,9 @@ async def test_static_rental_read_export_and_renew(asynchronous: bool) -> None:
 async def test_password_rotation_preserves_order_reset_and_can_target_a_group(
     asynchronous: bool,
 ) -> None:
-    responses = [
+    responses: list[httpx.Response | httpx.HTTPError] = [
         httpx.Response(200, json={"message": "Password reset successfully.", "success": True}),
+        httpx.ReadError("Response lost after queued rotation"),
         httpx.Response(202, json={"message": "Password rotation queued.", "success": True}),
         httpx.Response(
             200,
@@ -289,7 +389,9 @@ async def test_password_rotation_preserves_order_reset_and_can_target_a_group(
         immediate = await result(client.orders.reset_proxy_password(ORDER))
         assert immediate.success
         queued = await result(
-            client.orders.reset_proxy_password_with_response(ORDER, endpoint_id=ENDPOINT)
+            client.orders.reset_proxy_password_with_response(
+                ORDER, endpoint_id=ENDPOINT, idempotency_key="rotate-endpoint"
+            )
         )
         assert queued.status_code == 202 and queued.data.success
         endpoint = await result(client.static_proxies.get_endpoint(ENDPOINT))
@@ -297,7 +399,10 @@ async def test_password_rotation_preserves_order_reset_and_can_target_a_group(
         with pytest.raises(ApiError) as captured:
             await result(client.orders.reset_proxy_password(ORDER, endpoint_id=ENDPOINT))
         assert captured.value.code == "unsupported_operation"
-        assert [r.method for r in requests] == ["POST", "POST", "GET", "POST"]
+        assert [r.method for r in requests] == ["POST", "POST", "POST", "GET", "POST"]
         assert all(not r.content for r in requests)
         assert "endpoint_id" not in requests[0].url.params
-        assert requests[1].url.params["endpoint_id"] == str(ENDPOINT)
+        assert "Idempotency-Key" not in requests[0].headers
+        for request in requests[1:3]:
+            assert request.url.params["endpoint_id"] == str(ENDPOINT)
+            assert request.headers["Idempotency-Key"] == "rotate-endpoint"

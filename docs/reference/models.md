@@ -77,6 +77,8 @@ Models use snake_case attributes and provide `to_dict()` / `from_dict()` helpers
 - `IspCartGroupRequest`
 - `IspCartPurchaseRequest`
 - `IspCartReservation`
+- `IspCartReservedLine`
+- `IspCartReservedOrder`
 - `KindEnum` — * `purchase` - purchase * `renewal` - renewal
 - `KycProviderEnum` — * `sumsub` - sumsub * `stripe` - stripe * `veriff` - veriff * `idenfy` - idenfy * `jumio` - jumio * `trulioo` - trulioo
 - `LanguageEnum` — * `en` - EN * `de` - DE * `fr` - FR * `it` - IT * `ru` - RU
@@ -137,6 +139,7 @@ Models use snake_case attributes and provide `to_dict()` / `from_dict()` helpers
 - `PaginatedRewardList`
 - `PaginatedUserList`
 - `PaginatedWebhookListList`
+- `PasswordModeEnum` — * `unique` - unique * `shared` - shared
 - `PasswordRecoveryResponse`
 - `PasswordResetInputRequest`
 - `PasswordRotationStatusEnum` — * `pending` - pending * `running` - running * `unknown` - unknown * `succeeded` - succeeded * `failed` - failed

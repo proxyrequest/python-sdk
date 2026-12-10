@@ -7,6 +7,7 @@ import importlib
 import inspect
 import json
 import re
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
@@ -142,7 +143,7 @@ def test_generated_reference_covers_public_operations_and_examples_parse() -> No
         manifest["sdk"]["openapi"]["excludedOperations"]
     )
     assert manifest["schemaVersion"] == 3
-    assert manifest["sdk"]["version"] == "4.5.0"
+    assert manifest["sdk"]["version"] == version("proxyrequest-sdk")
     assert len(methods) == expected
     assert len({method["operationId"] for method in methods}) == len(methods)
     assert len(manifest["models"]) > 100

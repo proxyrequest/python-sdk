@@ -8,8 +8,10 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 from uuid import UUID
+import datetime
 
 
 T = TypeVar("T", bound="RenewalQuote")
@@ -21,6 +23,10 @@ class RenewalQuote:
     currency: str
     endpoint_ids: list[UUID]
     quantity: int
+    extended_until: datetime.datetime | Unset = UNSET
+    """ Earliest projected ISP rental expiry after renewal. """
+    extended_until_latest: datetime.datetime | Unset = UNSET
+    """ Latest projected ISP rental expiry, if it differs from the earliest. """
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,6 +41,14 @@ class RenewalQuote:
 
         quantity = self.quantity
 
+        extended_until: str | Unset = UNSET
+        if not isinstance(self.extended_until, Unset):
+            extended_until = self.extended_until.isoformat()
+
+        extended_until_latest: str | Unset = UNSET
+        if not isinstance(self.extended_until_latest, Unset):
+            extended_until_latest = self.extended_until_latest.isoformat()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -45,6 +59,10 @@ class RenewalQuote:
                 "quantity": quantity,
             }
         )
+        if extended_until is not UNSET:
+            field_dict["extended_until"] = extended_until
+        if extended_until_latest is not UNSET:
+            field_dict["extended_until_latest"] = extended_until_latest
 
         return field_dict
 
@@ -64,11 +82,27 @@ class RenewalQuote:
 
         quantity = d.pop("quantity")
 
+        _extended_until = d.pop("extended_until", UNSET)
+        extended_until: datetime.datetime | Unset
+        if isinstance(_extended_until, Unset):
+            extended_until = UNSET
+        else:
+            extended_until = datetime.datetime.fromisoformat(_extended_until)
+
+        _extended_until_latest = d.pop("extended_until_latest", UNSET)
+        extended_until_latest: datetime.datetime | Unset
+        if isinstance(_extended_until_latest, Unset):
+            extended_until_latest = UNSET
+        else:
+            extended_until_latest = datetime.datetime.fromisoformat(_extended_until_latest)
+
         renewal_quote = cls(
             total=total,
             currency=currency,
             endpoint_ids=endpoint_ids,
             quantity=quantity,
+            extended_until=extended_until,
+            extended_until_latest=extended_until_latest,
         )
 
         renewal_quote.additional_properties = d

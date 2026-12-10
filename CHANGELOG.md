@@ -4,6 +4,12 @@ All notable changes to the ProxyRequest Python SDK are documented here.
 
 ## Unreleased
 
+## 4.6.0 (2026-12-10)
+
+- Support a unique password per ISP proxy or a shared password at checkout, and expose the reserved orders, locations, quantities, and unit prices returned for an ISP cart.
+- Support recording externally collected payments via administrative static rental checkout and renewal.
+- Expose projected ISP renewal expiries and connection country codes. Support an idempotency key for password rotation.
+
 ## 4.5.0 (2026-12-07)
 
 - Add package-scoped ZIP code lookup and ZIP targeting for proxy generation. ZIP codes are strings, preserving leading zeros.

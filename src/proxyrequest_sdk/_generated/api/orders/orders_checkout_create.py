@@ -153,8 +153,9 @@ def sync_detailed(
 ]:
     """Check out a rental reservation
 
-     Create one shared billing invoice for this reservation using the selected gateway, coupon and
-    billing details. A repeated request returns the existing invoice.
+     Create one shared billing invoice for this reservation. An administrator can record payment
+    collected externally with gateway=manual, status=paid, the quoted expected_total and an idempotency
+    key.
 
     Args:
         id (UUID):
@@ -207,8 +208,9 @@ def sync(
 ):
     """Check out a rental reservation
 
-     Create one shared billing invoice for this reservation using the selected gateway, coupon and
-    billing details. A repeated request returns the existing invoice.
+     Create one shared billing invoice for this reservation. An administrator can record payment
+    collected externally with gateway=manual, status=paid, the quoted expected_total and an idempotency
+    key.
 
     Args:
         id (UUID):
@@ -255,8 +257,9 @@ async def asyncio_detailed(
 ]:
     """Check out a rental reservation
 
-     Create one shared billing invoice for this reservation using the selected gateway, coupon and
-    billing details. A repeated request returns the existing invoice.
+     Create one shared billing invoice for this reservation. An administrator can record payment
+    collected externally with gateway=manual, status=paid, the quoted expected_total and an idempotency
+    key.
 
     Args:
         id (UUID):
@@ -307,8 +310,9 @@ async def asyncio(
 ):
     """Check out a rental reservation
 
-     Create one shared billing invoice for this reservation using the selected gateway, coupon and
-    billing details. A repeated request returns the existing invoice.
+     Create one shared billing invoice for this reservation. An administrator can record payment
+    collected externally with gateway=manual, status=paid, the quoted expected_total and an idempotency
+    key.
 
     Args:
         id (UUID):

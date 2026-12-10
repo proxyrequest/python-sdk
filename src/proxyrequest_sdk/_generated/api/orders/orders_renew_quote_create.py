@@ -125,8 +125,7 @@ def sync_detailed(
 ]:
     """Quote order renewal
 
-     Preview the complete price for a renewal, including billing adjustments, without creating an
-    invoice.
+     Preview the complete price and projected ISP expiry for a renewal without creating an invoice.
 
     Args:
         id (UUID):
@@ -173,8 +172,7 @@ def sync(
 ):
     """Quote order renewal
 
-     Preview the complete price for a renewal, including billing adjustments, without creating an
-    invoice.
+     Preview the complete price and projected ISP expiry for a renewal without creating an invoice.
 
     Args:
         id (UUID):
@@ -215,8 +213,7 @@ async def asyncio_detailed(
 ]:
     """Quote order renewal
 
-     Preview the complete price for a renewal, including billing adjustments, without creating an
-    invoice.
+     Preview the complete price and projected ISP expiry for a renewal without creating an invoice.
 
     Args:
         id (UUID):
@@ -261,8 +258,7 @@ async def asyncio(
 ):
     """Quote order renewal
 
-     Preview the complete price for a renewal, including billing adjustments, without creating an
-    invoice.
+     Preview the complete price and projected ISP expiry for a renewal without creating an invoice.
 
     Args:
         id (UUID):

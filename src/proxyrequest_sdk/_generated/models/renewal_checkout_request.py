@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..models.crypto_currency_enum import CryptoCurrencyEnum
 from ..models.invoice_create_request_gateway_enum import InvoiceCreateRequestGatewayEnum
+from ..models.invoice_create_request_status_enum import InvoiceCreateRequestStatusEnum
 from ..types import UNSET, Unset
 
 
@@ -38,6 +39,8 @@ class RenewalCheckoutRequest:
     """ * `btc` - btc * `eth` - eth * `usdt` - usdt """
     payment_currency: str | Unset = UNSET
     coupon_code: str | Unset = UNSET
+    status: InvoiceCreateRequestStatusEnum | Unset = UNSET
+    """ * `pending` - pending * `paid` - paid """
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -58,6 +61,10 @@ class RenewalCheckoutRequest:
         payment_currency = self.payment_currency
 
         coupon_code = self.coupon_code
+
+        status: str | Unset = UNSET
+        if not isinstance(self.status, Unset):
+            status = self.status.value
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -80,6 +87,8 @@ class RenewalCheckoutRequest:
             field_dict["payment_currency"] = payment_currency
         if coupon_code is not UNSET:
             field_dict["coupon_code"] = coupon_code
+        if status is not UNSET:
+            field_dict["status"] = status
 
         return field_dict
 
@@ -107,6 +116,13 @@ class RenewalCheckoutRequest:
 
         coupon_code = d.pop("coupon_code", UNSET)
 
+        _status = d.pop("status", UNSET)
+        status: InvoiceCreateRequestStatusEnum | Unset
+        if isinstance(_status, Unset):
+            status = UNSET
+        else:
+            status = InvoiceCreateRequestStatusEnum(_status)
+
         renewal_checkout_request = cls(
             gateway=gateway,
             country_code=country_code,
@@ -116,6 +132,7 @@ class RenewalCheckoutRequest:
             crypto_currency=crypto_currency,
             payment_currency=payment_currency,
             coupon_code=coupon_code,
+            status=status,
         )
 
         renewal_checkout_request.additional_properties = d
