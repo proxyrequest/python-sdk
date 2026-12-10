@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
@@ -21,6 +22,7 @@ T = TypeVar("T", bound="IspCartPurchaseRequest")
 class IspCartPurchaseRequest:
     groups: list[IspCartGroupRequest]
     idempotency_key: str
+    independent_credentials: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,6 +35,8 @@ class IspCartPurchaseRequest:
 
         idempotency_key = self.idempotency_key
 
+        independent_credentials = self.independent_credentials
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -41,6 +45,8 @@ class IspCartPurchaseRequest:
                 "idempotency_key": idempotency_key,
             }
         )
+        if independent_credentials is not UNSET:
+            field_dict["independent_credentials"] = independent_credentials
 
         return field_dict
 
@@ -58,9 +64,12 @@ class IspCartPurchaseRequest:
 
         idempotency_key = d.pop("idempotency_key")
 
+        independent_credentials = d.pop("independent_credentials", UNSET)
+
         isp_cart_purchase_request = cls(
             groups=groups,
             idempotency_key=idempotency_key,
+            independent_credentials=independent_credentials,
         )
 
         isp_cart_purchase_request.additional_properties = d

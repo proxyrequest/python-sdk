@@ -32,10 +32,14 @@ def _get_kwargs(
     id: UUID,
     *,
     endpoint_id: UUID | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
     accept_language: str | Unset = UNSET,
     x_impersonate_user: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
+
     if not isinstance(accept_language, Unset):
         headers["Accept-Language"] = accept_language
 
@@ -132,6 +136,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     endpoint_id: UUID | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
     accept_language: str | Unset = UNSET,
     x_impersonate_user: str | Unset = UNSET,
 ) -> Response[
@@ -150,6 +155,7 @@ def sync_detailed(
     Args:
         id (UUID):
         endpoint_id (UUID | Unset):
+        idempotency_key (str | Unset):
         accept_language (str | Unset):  Defaults to the client language.
         x_impersonate_user (str | Unset):
 
@@ -164,6 +170,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         id=id,
         endpoint_id=endpoint_id,
+        idempotency_key=idempotency_key,
         accept_language=accept_language,
         x_impersonate_user=x_impersonate_user,
     )
@@ -180,6 +187,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     endpoint_id: UUID | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
     accept_language: str | Unset = UNSET,
     x_impersonate_user: str | Unset = UNSET,
 ) -> (
@@ -199,6 +207,7 @@ def sync(
     Args:
         id (UUID):
         endpoint_id (UUID | Unset):
+        idempotency_key (str | Unset):
         accept_language (str | Unset):  Defaults to the client language.
         x_impersonate_user (str | Unset):
 
@@ -214,6 +223,7 @@ def sync(
         id=id,
         client=client,
         endpoint_id=endpoint_id,
+        idempotency_key=idempotency_key,
         accept_language=accept_language,
         x_impersonate_user=x_impersonate_user,
     ).parsed
@@ -224,6 +234,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     endpoint_id: UUID | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
     accept_language: str | Unset = UNSET,
     x_impersonate_user: str | Unset = UNSET,
 ) -> Response[
@@ -242,6 +253,7 @@ async def asyncio_detailed(
     Args:
         id (UUID):
         endpoint_id (UUID | Unset):
+        idempotency_key (str | Unset):
         accept_language (str | Unset):  Defaults to the client language.
         x_impersonate_user (str | Unset):
 
@@ -256,6 +268,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         id=id,
         endpoint_id=endpoint_id,
+        idempotency_key=idempotency_key,
         accept_language=accept_language,
         x_impersonate_user=x_impersonate_user,
     )
@@ -270,6 +283,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     endpoint_id: UUID | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
     accept_language: str | Unset = UNSET,
     x_impersonate_user: str | Unset = UNSET,
 ) -> (
@@ -289,6 +303,7 @@ async def asyncio(
     Args:
         id (UUID):
         endpoint_id (UUID | Unset):
+        idempotency_key (str | Unset):
         accept_language (str | Unset):  Defaults to the client language.
         x_impersonate_user (str | Unset):
 
@@ -305,6 +320,7 @@ async def asyncio(
             id=id,
             client=client,
             endpoint_id=endpoint_id,
+            idempotency_key=idempotency_key,
             accept_language=accept_language,
             x_impersonate_user=x_impersonate_user,
         )

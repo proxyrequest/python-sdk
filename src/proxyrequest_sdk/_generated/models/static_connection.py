@@ -33,6 +33,7 @@ class StaticConnection:
     asn: None | StaticASN
     username: str | Unset = UNSET
     password: str | Unset = UNSET
+    country_code: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -64,6 +65,8 @@ class StaticConnection:
 
         password = self.password
 
+        country_code = self.country_code
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -82,6 +85,8 @@ class StaticConnection:
             field_dict["username"] = username
         if password is not UNSET:
             field_dict["password"] = password
+        if country_code is not UNSET:
+            field_dict["country_code"] = country_code
 
         return field_dict
 
@@ -133,6 +138,8 @@ class StaticConnection:
 
         password = d.pop("password", UNSET)
 
+        country_code = d.pop("country_code", UNSET)
+
         static_connection = cls(
             assignment_id=assignment_id,
             address_id=address_id,
@@ -144,6 +151,7 @@ class StaticConnection:
             asn=asn,
             username=username,
             password=password,
+            country_code=country_code,
         )
 
         static_connection.additional_properties = d

@@ -92,6 +92,16 @@ def sdk_schema(source: dict[str, Any]) -> dict[str, Any]:
             del document["paths"][path]
     document["tags"] = [tag for tag in document.get("tags", []) if tag["name"] != "Sessions"]
     schemas = document.get("components", {}).get("schemas", {})
+    # Older deployments return only the reservation ID and deadline.
+    schemas["IspCartReservation"]["required"].remove("orders")
+    # Append new constructor arguments after the existing positional fields.
+    for name, fields in (
+        ("RentalDetail", ("independent_credentials",)),
+        ("StaticCheckoutRequest", ("status", "password_mode")),
+    ):
+        properties = schemas[name]["properties"]
+        for field in fields:
+            properties[field] = properties.pop(field)
     # Retain the 2.0 response variants and optional legacy password selector in
     # this minor release. The vendored upstream snapshot stays authoritative.
     compatibility = json.loads(

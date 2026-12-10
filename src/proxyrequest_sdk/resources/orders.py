@@ -904,6 +904,7 @@ class OrdersResource:
         id: UUID,
         *,
         endpoint_id: UUID | Unset = UNSET,
+        idempotency_key: str | Unset = UNSET,
         accept_language: str | Unset = UNSET,
         impersonate_user_id: str | Unset = UNSET,
     ) -> ProxyPasswordResetResponse:
@@ -912,8 +913,10 @@ class OrdersResource:
             ProxyPasswordResetResponse,
             self._client._call(
                 _orders_proxy_password_reset_create.sync_detailed,
+                _idempotent=isinstance(idempotency_key, str),
                 id=id,
                 endpoint_id=endpoint_id,
+                idempotency_key=idempotency_key,
                 accept_language=accept_language,
                 x_impersonate_user=impersonate_user_id,
             ),
@@ -924,6 +927,7 @@ class OrdersResource:
         id: UUID,
         *,
         endpoint_id: UUID | Unset = UNSET,
+        idempotency_key: str | Unset = UNSET,
         accept_language: str | Unset = UNSET,
         impersonate_user_id: str | Unset = UNSET,
     ) -> ApiResponse[ProxyPasswordResetResponse]:
@@ -932,8 +936,10 @@ class OrdersResource:
             ApiResponse[ProxyPasswordResetResponse],
             self._client._call_with_response(
                 _orders_proxy_password_reset_create.sync_detailed,
+                _idempotent=isinstance(idempotency_key, str),
                 id=id,
                 endpoint_id=endpoint_id,
+                idempotency_key=idempotency_key,
                 accept_language=accept_language,
                 x_impersonate_user=impersonate_user_id,
             ),
@@ -1847,6 +1853,7 @@ class AsyncOrdersResource:
         id: UUID,
         *,
         endpoint_id: UUID | Unset = UNSET,
+        idempotency_key: str | Unset = UNSET,
         accept_language: str | Unset = UNSET,
         impersonate_user_id: str | Unset = UNSET,
     ) -> ProxyPasswordResetResponse:
@@ -1855,8 +1862,10 @@ class AsyncOrdersResource:
             ProxyPasswordResetResponse,
             await self._client._call(
                 _orders_proxy_password_reset_create.asyncio_detailed,
+                _idempotent=isinstance(idempotency_key, str),
                 id=id,
                 endpoint_id=endpoint_id,
+                idempotency_key=idempotency_key,
                 accept_language=accept_language,
                 x_impersonate_user=impersonate_user_id,
             ),
@@ -1867,6 +1876,7 @@ class AsyncOrdersResource:
         id: UUID,
         *,
         endpoint_id: UUID | Unset = UNSET,
+        idempotency_key: str | Unset = UNSET,
         accept_language: str | Unset = UNSET,
         impersonate_user_id: str | Unset = UNSET,
     ) -> ApiResponse[ProxyPasswordResetResponse]:
@@ -1875,8 +1885,10 @@ class AsyncOrdersResource:
             ApiResponse[ProxyPasswordResetResponse],
             await self._client._call_with_response(
                 _orders_proxy_password_reset_create.asyncio_detailed,
+                _idempotent=isinstance(idempotency_key, str),
                 id=id,
                 endpoint_id=endpoint_id,
+                idempotency_key=idempotency_key,
                 accept_language=accept_language,
                 x_impersonate_user=impersonate_user_id,
             ),

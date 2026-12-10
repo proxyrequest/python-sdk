@@ -131,8 +131,9 @@ def sync_detailed(
 ]:
     """Reserve an ISP cart
 
-     Reserve every rental term in one transaction. Use the returned order ID to check out or cancel the
-    complete cart.
+     Reserve every rental term in one transaction. Use the top-level order ID to check out or cancel the
+    complete cart. The orders list contains the anchor and its members with the locations and unit
+    prices recorded at reservation.
 
     Args:
         idempotency_key (str | Unset):
@@ -179,8 +180,9 @@ def sync(
 ):
     """Reserve an ISP cart
 
-     Reserve every rental term in one transaction. Use the returned order ID to check out or cancel the
-    complete cart.
+     Reserve every rental term in one transaction. Use the top-level order ID to check out or cancel the
+    complete cart. The orders list contains the anchor and its members with the locations and unit
+    prices recorded at reservation.
 
     Args:
         idempotency_key (str | Unset):
@@ -221,8 +223,9 @@ async def asyncio_detailed(
 ]:
     """Reserve an ISP cart
 
-     Reserve every rental term in one transaction. Use the returned order ID to check out or cancel the
-    complete cart.
+     Reserve every rental term in one transaction. Use the top-level order ID to check out or cancel the
+    complete cart. The orders list contains the anchor and its members with the locations and unit
+    prices recorded at reservation.
 
     Args:
         idempotency_key (str | Unset):
@@ -267,8 +270,9 @@ async def asyncio(
 ):
     """Reserve an ISP cart
 
-     Reserve every rental term in one transaction. Use the returned order ID to check out or cancel the
-    complete cart.
+     Reserve every rental term in one transaction. Use the top-level order ID to check out or cancel the
+    complete cart. The orders list contains the anchor and its members with the locations and unit
+    prices recorded at reservation.
 
     Args:
         idempotency_key (str | Unset):

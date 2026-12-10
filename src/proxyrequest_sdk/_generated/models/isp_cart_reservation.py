@@ -8,9 +8,13 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 from uuid import UUID
 import datetime
+
+if TYPE_CHECKING:
+    from ..models.isp_cart_reserved_order import IspCartReservedOrder
 
 
 T = TypeVar("T", bound="IspCartReservation")
@@ -20,12 +24,25 @@ T = TypeVar("T", bound="IspCartReservation")
 class IspCartReservation:
     order_id: UUID
     reserved_until: datetime.datetime
+    independent_credentials: bool | Unset = UNSET
+    orders: list[IspCartReservedOrder] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.isp_cart_reserved_order import IspCartReservedOrder
+
         order_id = str(self.order_id)
 
         reserved_until = self.reserved_until.isoformat()
+
+        independent_credentials = self.independent_credentials
+
+        orders: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.orders, Unset):
+            orders = []
+            for orders_item_data in self.orders:
+                orders_item = orders_item_data.to_dict()
+                orders.append(orders_item)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -35,19 +52,38 @@ class IspCartReservation:
                 "reserved_until": reserved_until,
             }
         )
+        if independent_credentials is not UNSET:
+            field_dict["independent_credentials"] = independent_credentials
+        if orders is not UNSET:
+            field_dict["orders"] = orders
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.isp_cart_reserved_order import IspCartReservedOrder
+
         d = dict(src_dict)
         order_id = UUID(d.pop("order_id"))
 
         reserved_until = datetime.datetime.fromisoformat(d.pop("reserved_until"))
 
+        independent_credentials = d.pop("independent_credentials", UNSET)
+
+        _orders = d.pop("orders", UNSET)
+        orders: list[IspCartReservedOrder] | Unset = UNSET
+        if _orders is not UNSET:
+            orders = []
+            for orders_item_data in _orders:
+                orders_item = IspCartReservedOrder.from_dict(orders_item_data)
+
+                orders.append(orders_item)
+
         isp_cart_reservation = cls(
             order_id=order_id,
             reserved_until=reserved_until,
+            independent_credentials=independent_credentials,
+            orders=orders,
         )
 
         isp_cart_reservation.additional_properties = d

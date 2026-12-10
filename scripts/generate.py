@@ -374,6 +374,9 @@ def render_resource(
             else "_call_with_response"
         )
         idempotency_argument = ", _idempotent=True" if operation.idempotent else ""
+        if operation.idempotent and operation.operation_id == "orders_proxy_password_reset_create":
+            # Earlier deployments ignore rotation keys. Preserve calls without explicit opt-in.
+            idempotency_argument = ", _idempotent=isinstance(idempotency_key, str)"
         return_statement = (
             f"return cast({operation.return_type}, self._client.{call_name}(_{operation.operation_id}.sync_detailed{idempotency_argument}{comma}{passed}))"
             if operation.return_type != "None"

@@ -10,6 +10,8 @@ from ..types import UNSET, Unset
 
 from ..models.crypto_currency_enum import CryptoCurrencyEnum
 from ..models.invoice_create_request_gateway_enum import InvoiceCreateRequestGatewayEnum
+from ..models.invoice_create_request_status_enum import InvoiceCreateRequestStatusEnum
+from ..models.password_mode_enum import PasswordModeEnum
 from ..types import UNSET, Unset
 
 
@@ -40,6 +42,10 @@ class StaticCheckoutRequest:
     coupon_code: str | Unset = UNSET
     expected_total: int | Unset = UNSET
     idempotency_key: str | Unset = UNSET
+    status: InvoiceCreateRequestStatusEnum | Unset = UNSET
+    """ * `pending` - pending * `paid` - paid """
+    password_mode: PasswordModeEnum | Unset = UNSET
+    """ * `unique` - unique * `shared` - shared """
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -64,6 +70,14 @@ class StaticCheckoutRequest:
         expected_total = self.expected_total
 
         idempotency_key = self.idempotency_key
+
+        status: str | Unset = UNSET
+        if not isinstance(self.status, Unset):
+            status = self.status.value
+
+        password_mode: str | Unset = UNSET
+        if not isinstance(self.password_mode, Unset):
+            password_mode = self.password_mode.value
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -90,6 +104,10 @@ class StaticCheckoutRequest:
             field_dict["expected_total"] = expected_total
         if idempotency_key is not UNSET:
             field_dict["idempotency_key"] = idempotency_key
+        if status is not UNSET:
+            field_dict["status"] = status
+        if password_mode is not UNSET:
+            field_dict["password_mode"] = password_mode
 
         return field_dict
 
@@ -121,6 +139,20 @@ class StaticCheckoutRequest:
 
         idempotency_key = d.pop("idempotency_key", UNSET)
 
+        _status = d.pop("status", UNSET)
+        status: InvoiceCreateRequestStatusEnum | Unset
+        if isinstance(_status, Unset):
+            status = UNSET
+        else:
+            status = InvoiceCreateRequestStatusEnum(_status)
+
+        _password_mode = d.pop("password_mode", UNSET)
+        password_mode: PasswordModeEnum | Unset
+        if isinstance(_password_mode, Unset):
+            password_mode = UNSET
+        else:
+            password_mode = PasswordModeEnum(_password_mode)
+
         static_checkout_request = cls(
             gateway=gateway,
             country_code=country_code,
@@ -132,6 +164,8 @@ class StaticCheckoutRequest:
             coupon_code=coupon_code,
             expected_total=expected_total,
             idempotency_key=idempotency_key,
+            status=status,
+            password_mode=password_mode,
         )
 
         static_checkout_request.additional_properties = d
