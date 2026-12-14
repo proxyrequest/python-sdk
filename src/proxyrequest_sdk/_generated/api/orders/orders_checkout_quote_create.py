@@ -15,7 +15,7 @@ from ...models.orders_checkout_quote_create_response_400 import OrdersCheckoutQu
 from ...models.orders_checkout_quote_create_response_401 import OrdersCheckoutQuoteCreateResponse401
 from ...models.orders_checkout_quote_create_response_403 import OrdersCheckoutQuoteCreateResponse403
 from ...models.orders_checkout_quote_create_response_404 import OrdersCheckoutQuoteCreateResponse404
-from ...models.static_checkout_request import StaticCheckoutRequest
+from ...models.static_checkout_quote_request import StaticCheckoutQuoteRequest
 from ...types import UNSET, Unset
 from typing import cast
 from uuid import UUID
@@ -24,7 +24,7 @@ from uuid import UUID
 def _get_kwargs(
     id: UUID,
     *,
-    body: StaticCheckoutRequest,
+    body: StaticCheckoutQuoteRequest,
     accept_language: str | Unset = UNSET,
     x_impersonate_user: str | Unset = UNSET,
 ) -> dict[str, Any]:
@@ -43,6 +43,7 @@ def _get_kwargs(
     }
 
     _kwargs["json"] = body.to_dict()
+    _kwargs["json"].pop("credentials", None)
 
     headers["Content-Type"] = "application/json"
 
@@ -113,7 +114,7 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    body: StaticCheckoutRequest,
+    body: StaticCheckoutQuoteRequest,
     accept_language: str | Unset = UNSET,
     x_impersonate_user: str | Unset = UNSET,
 ) -> Response[
@@ -131,8 +132,8 @@ def sync_detailed(
         id (UUID):
         accept_language (str | Unset):  Defaults to the client language.
         x_impersonate_user (str | Unset):
-        body (StaticCheckoutRequest): Invoice transport validation with an explicitly composed
-            application command.
+        body (StaticCheckoutQuoteRequest): Invoice transport validation with an explicitly
+            composed application command.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -160,7 +161,7 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    body: StaticCheckoutRequest,
+    body: StaticCheckoutQuoteRequest,
     accept_language: str | Unset = UNSET,
     x_impersonate_user: str | Unset = UNSET,
 ) -> (
@@ -179,8 +180,8 @@ def sync(
         id (UUID):
         accept_language (str | Unset):  Defaults to the client language.
         x_impersonate_user (str | Unset):
-        body (StaticCheckoutRequest): Invoice transport validation with an explicitly composed
-            application command.
+        body (StaticCheckoutQuoteRequest): Invoice transport validation with an explicitly
+            composed application command.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -203,7 +204,7 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    body: StaticCheckoutRequest,
+    body: StaticCheckoutQuoteRequest,
     accept_language: str | Unset = UNSET,
     x_impersonate_user: str | Unset = UNSET,
 ) -> Response[
@@ -221,8 +222,8 @@ async def asyncio_detailed(
         id (UUID):
         accept_language (str | Unset):  Defaults to the client language.
         x_impersonate_user (str | Unset):
-        body (StaticCheckoutRequest): Invoice transport validation with an explicitly composed
-            application command.
+        body (StaticCheckoutQuoteRequest): Invoice transport validation with an explicitly
+            composed application command.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -248,7 +249,7 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    body: StaticCheckoutRequest,
+    body: StaticCheckoutQuoteRequest,
     accept_language: str | Unset = UNSET,
     x_impersonate_user: str | Unset = UNSET,
 ) -> (
@@ -267,8 +268,8 @@ async def asyncio(
         id (UUID):
         accept_language (str | Unset):  Defaults to the client language.
         x_impersonate_user (str | Unset):
-        body (StaticCheckoutRequest): Invoice transport validation with an explicitly composed
-            application command.
+        body (StaticCheckoutQuoteRequest): Invoice transport validation with an explicitly
+            composed application command.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

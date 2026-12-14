@@ -239,6 +239,7 @@ from .isp_cart_purchase_request import IspCartPurchaseRequest
 from .isp_cart_reservation import IspCartReservation
 from .isp_cart_reserved_line import IspCartReservedLine
 from .isp_cart_reserved_order import IspCartReservedOrder
+from .isp_credential_request import IspCredentialRequest
 from .kind_enum import KindEnum
 from .kyc_provider_enum import KycProviderEnum
 from .kyc_retrieve_response_400 import KycRetrieveResponse400
@@ -622,6 +623,7 @@ from .static_cancellation_status_enum import StaticCancellationStatusEnum
 from .static_catalog_retrieve_response_400 import StaticCatalogRetrieveResponse400
 from .static_catalog_retrieve_response_401 import StaticCatalogRetrieveResponse401
 from .static_catalog_retrieve_response_403 import StaticCatalogRetrieveResponse403
+from .static_checkout_quote_request import StaticCheckoutQuoteRequest
 from .static_checkout_request import StaticCheckoutRequest
 from .static_connection import StaticConnection
 from .static_connection_state_enum import StaticConnectionStateEnum
@@ -664,6 +666,7 @@ from .static_integration_keys_list_response_400 import StaticIntegrationKeysList
 from .static_integration_keys_list_response_401 import StaticIntegrationKeysListResponse401
 from .static_integration_keys_list_response_403 import StaticIntegrationKeysListResponse403
 from .static_mutation_error import StaticMutationError
+from .static_password_reset_request import StaticPasswordResetRequest
 from .static_purchase_page import StaticPurchasePage
 from .static_purchases_checkout_create_response_400 import StaticPurchasesCheckoutCreateResponse400
 from .static_purchases_checkout_create_response_401 import StaticPurchasesCheckoutCreateResponse401
@@ -1016,6 +1019,7 @@ __all__ = (
     "IspCartReservation",
     "IspCartReservedLine",
     "IspCartReservedOrder",
+    "IspCredentialRequest",
     "KindEnum",
     "KycProviderEnum",
     "KycRetrieveResponse400",
@@ -1375,6 +1379,7 @@ __all__ = (
     "StaticCatalogRetrieveResponse400",
     "StaticCatalogRetrieveResponse401",
     "StaticCatalogRetrieveResponse403",
+    "StaticCheckoutQuoteRequest",
     "StaticCheckoutRequest",
     "StaticConnection",
     "StaticConnectionStateEnum",
@@ -1409,6 +1414,7 @@ __all__ = (
     "StaticIntegrationKeysListResponse401",
     "StaticIntegrationKeysListResponse403",
     "StaticMutationError",
+    "StaticPasswordResetRequest",
     "StaticPurchasePage",
     "StaticPurchasesCheckoutCreateResponse400",
     "StaticPurchasesCheckoutCreateResponse401",

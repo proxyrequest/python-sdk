@@ -89,6 +89,7 @@ from .._generated.models.isp_cart_purchase_request import IspCartPurchaseRequest
 from .._generated.models.isp_cart_reservation import IspCartReservation
 from .._generated.models.isp_cart_reserved_line import IspCartReservedLine
 from .._generated.models.isp_cart_reserved_order import IspCartReservedOrder
+from .._generated.models.isp_credential_request import IspCredentialRequest
 from .._generated.models.kind_enum import KindEnum
 from .._generated.models.kyc_provider_enum import KycProviderEnum
 from .._generated.models.language_enum import LanguageEnum
@@ -258,12 +259,14 @@ from .._generated.models.social_account_state import SocialAccountState
 from .._generated.models.social_account_state_provider_enum import SocialAccountStateProviderEnum
 from .._generated.models.static_asn import StaticASN
 from .._generated.models.static_cancellation_status_enum import StaticCancellationStatusEnum
+from .._generated.models.static_checkout_quote_request import StaticCheckoutQuoteRequest
 from .._generated.models.static_checkout_request import StaticCheckoutRequest
 from .._generated.models.static_connection import StaticConnection
 from .._generated.models.static_connection_state_enum import StaticConnectionStateEnum
 from .._generated.models.static_events_enum import StaticEventsEnum
 from .._generated.models.static_export_retrieve_protocol import StaticExportRetrieveProtocol
 from .._generated.models.static_mutation_error import StaticMutationError
+from .._generated.models.static_password_reset_request import StaticPasswordResetRequest
 from .._generated.models.static_purchase_page import StaticPurchasePage
 from .._generated.models.static_rental_invoice_status_enum import StaticRentalInvoiceStatusEnum
 from .._generated.models.static_rental_status_enum import StaticRentalStatusEnum
@@ -386,6 +389,7 @@ __all__ = [
     "IspCartReservation",
     "IspCartReservedLine",
     "IspCartReservedOrder",
+    "IspCredentialRequest",
     "KindEnum",
     "KycProviderEnum",
     "LanguageEnum",
@@ -537,12 +541,14 @@ __all__ = [
     "SocialAccountStateProviderEnum",
     "StaticASN",
     "StaticCancellationStatusEnum",
+    "StaticCheckoutQuoteRequest",
     "StaticCheckoutRequest",
     "StaticConnection",
     "StaticConnectionStateEnum",
     "StaticEventsEnum",
     "StaticExportRetrieveProtocol",
     "StaticMutationError",
+    "StaticPasswordResetRequest",
     "StaticPurchasePage",
     "StaticRentalInvoiceStatusEnum",
     "StaticRentalStatusEnum",

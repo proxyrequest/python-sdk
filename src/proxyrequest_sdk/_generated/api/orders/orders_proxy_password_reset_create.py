@@ -23,6 +23,7 @@ from ...models.orders_proxy_password_reset_create_response_404 import (
     OrdersProxyPasswordResetCreateResponse404,
 )
 from ...models.proxy_password_reset_response import ProxyPasswordResetResponse
+from ...models.static_password_reset_request import StaticPasswordResetRequest
 from ...types import UNSET, Unset
 from typing import cast
 from uuid import UUID
@@ -31,6 +32,7 @@ from uuid import UUID
 def _get_kwargs(
     id: UUID,
     *,
+    body: StaticPasswordResetRequest | Unset = UNSET,
     endpoint_id: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
     accept_language: str | Unset = UNSET,
@@ -62,6 +64,11 @@ def _get_kwargs(
         ),
         "params": params,
     }
+
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
+
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -135,6 +142,7 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    body: StaticPasswordResetRequest | Unset = UNSET,
     endpoint_id: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
     accept_language: str | Unset = UNSET,
@@ -149,7 +157,9 @@ def sync_detailed(
     """Rotate the password for a static rental order
 
      Rotate all supported credentials in the order, or select the shared credential group of one
-    endpoint. Supplier resets return 202. Poll the endpoint password_rotation_status and read the new
+    endpoint. An active superuser API key may supply a generated 24-character lowercase hexadecimal
+    password for one eligible, independently provisioned ProxyVenture endpoint with an Idempotency-Key
+    header. Supplier resets return 202. Poll the endpoint password_rotation_status and read the new
     credentials after success.
 
     Args:
@@ -158,6 +168,7 @@ def sync_detailed(
         idempotency_key (str | Unset):
         accept_language (str | Unset):  Defaults to the client language.
         x_impersonate_user (str | Unset):
+        body (StaticPasswordResetRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -169,6 +180,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+        body=body,
         endpoint_id=endpoint_id,
         idempotency_key=idempotency_key,
         accept_language=accept_language,
@@ -186,6 +198,7 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    body: StaticPasswordResetRequest | Unset = UNSET,
     endpoint_id: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
     accept_language: str | Unset = UNSET,
@@ -201,7 +214,9 @@ def sync(
     """Rotate the password for a static rental order
 
      Rotate all supported credentials in the order, or select the shared credential group of one
-    endpoint. Supplier resets return 202. Poll the endpoint password_rotation_status and read the new
+    endpoint. An active superuser API key may supply a generated 24-character lowercase hexadecimal
+    password for one eligible, independently provisioned ProxyVenture endpoint with an Idempotency-Key
+    header. Supplier resets return 202. Poll the endpoint password_rotation_status and read the new
     credentials after success.
 
     Args:
@@ -210,6 +225,7 @@ def sync(
         idempotency_key (str | Unset):
         accept_language (str | Unset):  Defaults to the client language.
         x_impersonate_user (str | Unset):
+        body (StaticPasswordResetRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -222,6 +238,7 @@ def sync(
     return sync_detailed(
         id=id,
         client=client,
+        body=body,
         endpoint_id=endpoint_id,
         idempotency_key=idempotency_key,
         accept_language=accept_language,
@@ -233,6 +250,7 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    body: StaticPasswordResetRequest | Unset = UNSET,
     endpoint_id: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
     accept_language: str | Unset = UNSET,
@@ -247,7 +265,9 @@ async def asyncio_detailed(
     """Rotate the password for a static rental order
 
      Rotate all supported credentials in the order, or select the shared credential group of one
-    endpoint. Supplier resets return 202. Poll the endpoint password_rotation_status and read the new
+    endpoint. An active superuser API key may supply a generated 24-character lowercase hexadecimal
+    password for one eligible, independently provisioned ProxyVenture endpoint with an Idempotency-Key
+    header. Supplier resets return 202. Poll the endpoint password_rotation_status and read the new
     credentials after success.
 
     Args:
@@ -256,6 +276,7 @@ async def asyncio_detailed(
         idempotency_key (str | Unset):
         accept_language (str | Unset):  Defaults to the client language.
         x_impersonate_user (str | Unset):
+        body (StaticPasswordResetRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -267,6 +288,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+        body=body,
         endpoint_id=endpoint_id,
         idempotency_key=idempotency_key,
         accept_language=accept_language,
@@ -282,6 +304,7 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    body: StaticPasswordResetRequest | Unset = UNSET,
     endpoint_id: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
     accept_language: str | Unset = UNSET,
@@ -297,7 +320,9 @@ async def asyncio(
     """Rotate the password for a static rental order
 
      Rotate all supported credentials in the order, or select the shared credential group of one
-    endpoint. Supplier resets return 202. Poll the endpoint password_rotation_status and read the new
+    endpoint. An active superuser API key may supply a generated 24-character lowercase hexadecimal
+    password for one eligible, independently provisioned ProxyVenture endpoint with an Idempotency-Key
+    header. Supplier resets return 202. Poll the endpoint password_rotation_status and read the new
     credentials after success.
 
     Args:
@@ -306,6 +331,7 @@ async def asyncio(
         idempotency_key (str | Unset):
         accept_language (str | Unset):  Defaults to the client language.
         x_impersonate_user (str | Unset):
+        body (StaticPasswordResetRequest | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -319,6 +345,7 @@ async def asyncio(
         await asyncio_detailed(
             id=id,
             client=client,
+            body=body,
             endpoint_id=endpoint_id,
             idempotency_key=idempotency_key,
             accept_language=accept_language,

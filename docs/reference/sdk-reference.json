@@ -4,20 +4,20 @@
     "id": "python",
     "label": "Python",
     "language": "Python",
-    "version": "4.6.0",
+    "version": "4.7.0",
     "package": "proxyrequest-sdk",
     "runtime": "Python 3.11 or later",
     "install": "python -m pip install proxyrequest-sdk",
     "openapi": {
-      "commit": "9e507e9367556dd5e88b8d55c19564265fef50fb",
+      "commit": "677519cf651a3514c1f0c764817a94900696afca",
       "excludedOperations": [
         "sessions_destroy",
         "sessions_list"
       ],
       "operations": 126,
       "repository": "papaproxy/api",
-      "schemas": 243,
-      "sha256": "66ffbfb8fccac26401708135c2cc17bc34d166546b9bea00b81e191ced6baa2d",
+      "schemas": 246,
+      "sha256": "9696638ac34c80739aaab3e1a56e44731542ddf4f92caafd40661dc08f5006e7",
       "source": "openapi.yml"
     }
   },
@@ -11272,17 +11272,17 @@
           "signatures": [
             {
               "label": "Sync",
-              "signature": "client.orders.quote_checkout(id: UUID, *, body: StaticCheckoutRequest, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> CheckoutQuote"
+              "signature": "client.orders.quote_checkout(id: UUID, *, body: StaticCheckoutQuoteRequest | StaticCheckoutRequest, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> CheckoutQuote"
             },
             {
               "label": "Async",
-              "signature": "await async_client.orders.quote_checkout(id: UUID, *, body: StaticCheckoutRequest, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> CheckoutQuote"
+              "signature": "await async_client.orders.quote_checkout(id: UUID, *, body: StaticCheckoutQuoteRequest | StaticCheckoutRequest, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> CheckoutQuote"
             }
           ],
           "variants": [
             {
               "name": "quote_checkout_with_response",
-              "signature": "client.orders.quote_checkout_with_response(id: UUID, *, body: StaticCheckoutRequest, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> ApiResponse[CheckoutQuote]",
+              "signature": "client.orders.quote_checkout_with_response(id: UUID, *, body: StaticCheckoutQuoteRequest | StaticCheckoutRequest, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> ApiResponse[CheckoutQuote]",
               "description": "Returns response status, headers, ETag and idempotency metadata with the decoded data."
             }
           ],
@@ -11324,10 +11324,10 @@
           "body": {
             "name": "body",
             "required": true,
-            "type": "StaticCheckoutRequest",
+            "type": "StaticCheckoutQuoteRequest",
             "description": "",
             "modelRefs": [
-              "StaticCheckoutRequest"
+              "StaticCheckoutQuoteRequest"
             ]
           },
           "returns": {
@@ -11389,34 +11389,34 @@
           ],
           "example": {
             "language": "python",
-            "code": "result = client.orders.quote_checkout(\n        id='550e8400-e29b-41d4-a716-446655440000',\n        body=models.StaticCheckoutRequest.from_dict({'gateway': 'revolut'}),\n    )"
+            "code": "result = client.orders.quote_checkout(\n        id='550e8400-e29b-41d4-a716-446655440000',\n        body=models.StaticCheckoutQuoteRequest.from_dict({'gateway': 'revolut'}),\n    )"
           },
           "asyncExample": {
             "language": "python",
-            "code": "result = await async_client.orders.quote_checkout(\n        id='550e8400-e29b-41d4-a716-446655440000',\n        body=models.StaticCheckoutRequest.from_dict({'gateway': 'revolut'}),\n    )"
+            "code": "result = await async_client.orders.quote_checkout(\n        id='550e8400-e29b-41d4-a716-446655440000',\n        body=models.StaticCheckoutQuoteRequest.from_dict({'gateway': 'revolut'}),\n    )"
           }
         },
         {
           "operationId": "orders_proxy_password_reset_create",
           "name": "reset_proxy_password",
           "summary": "Rotate the password for a static rental order",
-          "description": "Rotate all supported credentials in the order, or select the shared credential group of one endpoint. Supplier resets return 202. Poll the endpoint password_rotation_status and read the new credentials after success.",
+          "description": "Rotate all supported credentials in the order, or select the shared credential group of one endpoint. An active superuser API key may supply a generated 24-character lowercase hexadecimal password for one eligible, independently provisioned ProxyVenture endpoint with an Idempotency-Key header. Supplier resets return 202. Poll the endpoint password_rotation_status and read the new credentials after success.",
           "httpMethod": "POST",
           "path": "/orders/{id}/proxy-password/reset",
           "signatures": [
             {
               "label": "Sync",
-              "signature": "client.orders.reset_proxy_password(id: UUID, *, endpoint_id: UUID | Unset=UNSET, idempotency_key: str | Unset=UNSET, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> ProxyPasswordResetResponse"
+              "signature": "client.orders.reset_proxy_password(id: UUID, *, body: StaticPasswordResetRequest | Unset=UNSET, endpoint_id: UUID | Unset=UNSET, idempotency_key: str | Unset=UNSET, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> ProxyPasswordResetResponse"
             },
             {
               "label": "Async",
-              "signature": "await async_client.orders.reset_proxy_password(id: UUID, *, endpoint_id: UUID | Unset=UNSET, idempotency_key: str | Unset=UNSET, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> ProxyPasswordResetResponse"
+              "signature": "await async_client.orders.reset_proxy_password(id: UUID, *, body: StaticPasswordResetRequest | Unset=UNSET, endpoint_id: UUID | Unset=UNSET, idempotency_key: str | Unset=UNSET, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> ProxyPasswordResetResponse"
             }
           ],
           "variants": [
             {
               "name": "reset_proxy_password_with_response",
-              "signature": "client.orders.reset_proxy_password_with_response(id: UUID, *, endpoint_id: UUID | Unset=UNSET, idempotency_key: str | Unset=UNSET, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> ApiResponse[ProxyPasswordResetResponse]",
+              "signature": "client.orders.reset_proxy_password_with_response(id: UUID, *, body: StaticPasswordResetRequest | Unset=UNSET, endpoint_id: UUID | Unset=UNSET, idempotency_key: str | Unset=UNSET, accept_language: str | Unset=UNSET, impersonate_user_id: str | Unset=UNSET) -> ApiResponse[ProxyPasswordResetResponse]",
               "description": "Returns response status, headers, ETag and idempotency metadata with the decoded data."
             }
           ],
@@ -11477,7 +11477,15 @@
               "modelRefs": []
             }
           ],
-          "body": null,
+          "body": {
+            "name": "body",
+            "required": false,
+            "type": "StaticPasswordResetRequest",
+            "description": "",
+            "modelRefs": [
+              "StaticPasswordResetRequest"
+            ]
+          },
           "returns": {
             "type": "ProxyPasswordResetResponse",
             "description": "The operation completed successfully.",
@@ -11537,11 +11545,11 @@
           ],
           "example": {
             "language": "python",
-            "code": "result = client.orders.reset_proxy_password(\n        id='550e8400-e29b-41d4-a716-446655440000',\n    )"
+            "code": "result = client.orders.reset_proxy_password(\n        id='550e8400-e29b-41d4-a716-446655440000',\n        body=models.StaticPasswordResetRequest.from_dict({}),\n    )"
           },
           "asyncExample": {
             "language": "python",
-            "code": "result = await async_client.orders.reset_proxy_password(\n        id='550e8400-e29b-41d4-a716-446655440000',\n    )"
+            "code": "result = await async_client.orders.reset_proxy_password(\n        id='550e8400-e29b-41d4-a716-446655440000',\n        body=models.StaticPasswordResetRequest.from_dict({}),\n    )"
           }
         },
         {
@@ -19641,6 +19649,15 @@
           "modelRefs": [
             "PurchaseGroup"
           ]
+        },
+        {
+          "name": "supports_explicit_credentials",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "description": "This administrator key may supply one username and password per IP at paid checkout.",
+          "enum": null,
+          "modelRefs": []
         }
       ]
     },
@@ -23130,6 +23147,31 @@
           "modelRefs": [
             "IspCartReservedLine"
           ]
+        }
+      ]
+    },
+    {
+      "name": "IspCredentialRequest",
+      "kind": "class",
+      "description": "",
+      "fields": [
+        {
+          "name": "username",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "password",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
         }
       ]
     },
@@ -30498,6 +30540,129 @@
       "fields": []
     },
     {
+      "name": "StaticCheckoutQuoteRequest",
+      "kind": "class",
+      "description": "Invoice transport validation with an explicitly composed application command.",
+      "fields": [
+        {
+          "name": "gateway",
+          "type": "InvoiceCreateRequestGatewayEnum",
+          "required": true,
+          "default": null,
+          "description": "* `revolut` - revolut * `paypal` - paypal * `coinbase` - coinbase * `cryptomus` - cryptomus * `stripe` - stripe * `coingate` - coingate * `wallet` - wallet * `manual` - manual * `whitepay` - whitepay * `wayforpay` - wayforpay * `usegateway` - usegateway * `binance` - binance * `anymoney` - anymoney * `coinpayments` - coinpayments * `checkoutcom` - checkoutcom * `nowpayments` - nowpayments * `btcpay` - btcpay * `braintree` - braintree * `monobank` - monobank * `liqpay` - liqpay * `iyzico` - iyzico * `paytr` - paytr * `payu` - payu * `tpay` - tpay * `przelewy24` - przelewy24 * `gopay` - gopay * `comgate` - comgate * `monei` - monei * `redsys` - redsys * `payplug` - payplug * `mollie` - mollie * `unzer` - unzer * `payone` - payone * `nexi_xpay` - nexi_xpay * `halyk_epay` - halyk_epay * `kaspi_pay` - kaspi_pay * `vipps_mobilepay` - vipps_mobilepay * `paytrail` - paytrail * `crypto` - crypto * `credit_card` - credit_card",
+          "enum": null,
+          "modelRefs": [
+            "InvoiceCreateRequestGatewayEnum"
+          ]
+        },
+        {
+          "name": "country_code",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "company_vat_number",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "company_name",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "company_registration_number",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "crypto_currency",
+          "type": "CryptoCurrencyEnum",
+          "required": false,
+          "default": null,
+          "description": "* `btc` - btc * `eth` - eth * `usdt` - usdt",
+          "enum": null,
+          "modelRefs": [
+            "CryptoCurrencyEnum"
+          ]
+        },
+        {
+          "name": "payment_currency",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "coupon_code",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "status",
+          "type": "InvoiceCreateRequestStatusEnum",
+          "required": false,
+          "default": null,
+          "description": "* `pending` - pending * `paid` - paid",
+          "enum": null,
+          "modelRefs": [
+            "InvoiceCreateRequestStatusEnum"
+          ]
+        },
+        {
+          "name": "expected_total",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "idempotency_key",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        },
+        {
+          "name": "password_mode",
+          "type": "PasswordModeEnum",
+          "required": false,
+          "default": null,
+          "description": "* `unique` - unique * `shared` - shared",
+          "enum": null,
+          "modelRefs": [
+            "PasswordModeEnum"
+          ]
+        }
+      ]
+    },
+    {
       "name": "StaticCheckoutRequest",
       "kind": "class",
       "description": "Invoice transport validation with an explicitly composed application command.",
@@ -30595,6 +30760,17 @@
           "description": "",
           "enum": null,
           "modelRefs": []
+        },
+        {
+          "name": "credentials",
+          "type": "list[IspCredentialRequest]",
+          "required": false,
+          "default": null,
+          "description": "Administrator API key only, for paid manual ISP checkout with independent credentials. Supply one unique username per IP in reservation orders/line order. Passwords must match password_mode. Both fields are 24 lowercase hex characters.",
+          "enum": null,
+          "modelRefs": [
+            "IspCredentialRequest"
+          ]
         },
         {
           "name": "status",
@@ -30773,6 +30949,22 @@
         },
         {
           "name": "detail",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "description": "",
+          "enum": null,
+          "modelRefs": []
+        }
+      ]
+    },
+    {
+      "name": "StaticPasswordResetRequest",
+      "kind": "class",
+      "description": "",
+      "fields": [
+        {
+          "name": "password",
           "type": "str",
           "required": false,
           "default": null,

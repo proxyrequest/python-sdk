@@ -112,12 +112,11 @@ The same methods are available on `AsyncClient`. For example,
 
 Use `IspCartPurchaseRequest` to send the cart grouped by rental term, with
 each item containing a location and quantity. Set `independent_credentials`
-to `True` for a separate password per proxy or `False` to share a password
-for this cart. After reservation, use `reservation.orders` to read the
-reserved countries, quantities and unit prices when the deployment returns
-this field. Quote and check out the entire cart with `reservation.order_id`.
+to `True` to reserve one independent login per IP. Use
+`reservation.orders` to read reserved countries, quantities and unit prices
+when the deployment returns this field. Quote and check out the entire cart with `reservation.order_id`.
 
-To confirm a password choice when checking out a reservation, set
+To choose a password mode for an independent reservation, set
 `StaticCheckoutRequest.password_mode` to `PasswordModeEnum.UNIQUE` or
 `PasswordModeEnum.SHARED`. Reuse the confirmed mode when retrying the same
 checkout.
@@ -130,6 +129,59 @@ key. For renewal, pass the gateway and status in the nested
 When present, `extended_until` in the quote is the earliest projected expiry
 and `extended_until_latest` is the latest if the selected IPs have different
 projected expiry dates.
+
+### Supply credentials at paid checkout
+
+Use a server-side administrator API key. Reserve the cart with
+`independent_credentials=True` and verify the quote before collecting payment.
+An unavailable or missing capability means this deployment or reservation
+cannot accept supplied credentials. Keep the same request body and key in
+secure storage for retries. Avoid logging the request body.
+
+```python
+from secrets import token_hex
+
+from proxyrequest_sdk import UNSET
+from proxyrequest_sdk.models import (
+    InvoiceCreateRequestGatewayEnum,
+    InvoiceCreateRequestStatusEnum,
+    IspCredentialRequest,
+    PasswordModeEnum,
+    StaticCheckoutQuoteRequest,
+    StaticCheckoutRequest,
+)
+
+manual = InvoiceCreateRequestGatewayEnum.MANUAL
+quote = client.orders.quote_checkout(
+    reservation.order_id, body=StaticCheckoutQuoteRequest(gateway=manual)
+)
+if quote.supports_explicit_credentials is not True or reservation.orders is UNSET:
+    raise RuntimeError("This reservation cannot use supplied credentials")
+
+pairs = [
+    IspCredentialRequest(username=token_hex(12), password=token_hex(12))
+    for order in reservation.orders
+    for item in order.items
+    for _ in range(item.quantity)
+]
+payment = StaticCheckoutRequest(
+    gateway=manual,
+    status=InvoiceCreateRequestStatusEnum.PAID,
+    expected_total=quote.total,
+    password_mode=PasswordModeEnum.UNIQUE,
+    credentials=pairs,
+)
+# Persist the pairs and checkout_key, then collect the quoted amount externally.
+invoice = client.orders.checkout(
+    reservation.order_id, body=payment, idempotency_key=checkout_key
+)
+```
+
+Supply one pair per IP in the order returned by the reservation. Each value
+must be 24 lowercase hexadecimal characters. Usernames must be unique.
+For `PasswordModeEnum.SHARED`, generate the password once and use it for every
+pair. Omit `credentials` for automatic generation. Existing calls that pass
+`StaticCheckoutRequest` to `quote_checkout` still work and omit credentials.
 
 ## Rotate proxy credentials
 
@@ -151,3 +203,19 @@ rotation immediately. After a 202, check
 `password_rotation_status` on the selected endpoint before refreshing the
 credentials for every member of its group. An unsupported provider returns
 `ApiError.code == "unsupported_operation"`.
+
+An administrator can supply a new password for a supported independent
+endpoint. Check its `set_password` capability first. Supply a fresh 24-character
+lowercase hexadecimal password and keep the endpoint ID, password and key
+unchanged on retries. The username stays the same.
+
+```python
+from proxyrequest_sdk.models import StaticPasswordResetRequest
+
+rotation = client.orders.reset_proxy_password_with_response(
+    order_id,
+    endpoint_id=endpoint_id,
+    idempotency_key=rotation_key,
+    body=StaticPasswordResetRequest(password=new_password),
+)
+```
