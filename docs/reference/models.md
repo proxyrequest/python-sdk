@@ -79,6 +79,7 @@ Models use snake_case attributes and provide `to_dict()` / `from_dict()` helpers
 - `IspCartReservation`
 - `IspCartReservedLine`
 - `IspCartReservedOrder`
+- `IspCredentialRequest`
 - `KindEnum` — * `purchase` - purchase * `renewal` - renewal
 - `KycProviderEnum` — * `sumsub` - sumsub * `stripe` - stripe * `veriff` - veriff * `idenfy` - idenfy * `jumio` - jumio * `trulioo` - trulioo
 - `LanguageEnum` — * `en` - EN * `de` - DE * `fr` - FR * `it` - IT * `ru` - RU
@@ -217,11 +218,13 @@ Models use snake_case attributes and provide `to_dict()` / `from_dict()` helpers
 - `SocialAccountStateProviderEnum` — * `discord` - discord * `google` - google * `meta` - meta * `twitter` - twitter
 - `StaticASN`
 - `StaticCancellationStatusEnum` — * `expired` - expired
+- `StaticCheckoutQuoteRequest` — Invoice transport validation with an explicitly composed application command.
 - `StaticCheckoutRequest` — Invoice transport validation with an explicitly composed application command.
 - `StaticConnection`
 - `StaticConnectionStateEnum` — * `active` - active * `held` - held * `provisioning` - provisioning
 - `StaticEventsEnum` — * `static.rental.fulfillment_finished` - static.rental.fulfillment_finished * `static.endpoint.replaced` - static.endpoint.replaced * `static.endpoint.expired` - static.endpoint.expired * `static.rental.refunded` - static.rental.refunded * `static.rental.auto_renewal_failed` - static.rental.auto_renewal_failed
 - `StaticMutationError`
+- `StaticPasswordResetRequest`
 - `StaticPurchasePage`
 - `StaticRentalInvoiceStatusEnum` — * `pending` - Pending * `paid` - Paid * `unpaid` - Unpaid * `error` - Error * `cancelled` - cancelled * `failed` - failed
 - `StaticRentalStatusEnum` — * `reserved` - reserved * `provisioning` - provisioning * `fulfilled` - fulfilled * `expired` - expired * `paid_unfulfilled` - paid_unfulfilled * `partially_fulfilled` - partially_fulfilled * `partially_refunded` - partially_refunded * `refunded` - refunded

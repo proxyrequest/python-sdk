@@ -4,6 +4,12 @@ All notable changes to the ProxyRequest Python SDK are documented here.
 
 ## Unreleased
 
+## 4.7.0 (2026-12-14)
+
+- Add typed administrator-supplied ISP usernames and passwords at paid checkout. Check `CheckoutQuote.supports_explicit_credentials` before collecting payment.
+- Add `StaticCheckoutQuoteRequest`. Existing `StaticCheckoutRequest` calls remain supported for quotes and omit credentials from the quote payload.
+- Support an optional `StaticPasswordResetRequest` to set a password for a selected endpoint with an administrator API key. Existing password generation works without a body.
+
 ## 4.6.0 (2026-12-10)
 
 - Support a unique password per ISP proxy or a shared password at checkout, and expose the reserved orders, locations, quantities, and unit prices returned for an ISP cart.

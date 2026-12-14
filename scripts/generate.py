@@ -222,6 +222,24 @@ def postprocess_generated(generated: Path) -> None:
         )
         source = source.replace("Default: 'en'.", "Defaults to the client language.")
         source = make_enums_forward_compatible(source)
+        if path.stem in {"isp_credential_request", "static_password_reset_request"}:
+            # Keep supplied credentials out of repr(), including nested checkout requests.
+            source = source.replace("@_attrs_define\n", "@_attrs_define(repr=False)\n", 1)
+        if path.stem == "static_checkout_request":
+            # The generator inserts credentials before 4.6's positional status and password_mode.
+            source = re.sub(
+                r"(?m)^( +credentials: [^=\n]+)= UNSET$",
+                r"\1= _attrs_field(default=UNSET, kw_only=True, repr=False)",
+                source,
+                count=1,
+            )
+        if path.stem == "orders_checkout_quote_create":
+            # A 4.6 checkout body can still be reused for a quote. Only checkout receives secrets.
+            source = source.replace(
+                '_kwargs["json"] = body.to_dict()',
+                '_kwargs["json"] = body.to_dict()\n    _kwargs["json"].pop("credentials", None)',
+                1,
+            )
         if path.parent.parent.name == "api" and "def _build_response(" in source:
             source = source.replace(
                 "import httpx\n", "import httpx\n\nfrom ...._response import parse_response\n", 1
@@ -312,6 +330,10 @@ def public_arguments(
         return result
 
     for argument in [*arguments.posonlyargs, *arguments.args, *arguments.kwonlyargs]:
+        if endpoint.stem == "orders_checkout_quote_create" and argument.arg == "body":
+            argument.annotation = ast.parse(
+                "StaticCheckoutQuoteRequest | StaticCheckoutRequest", mode="eval"
+            ).body
         argument.annotation = simplify_union(argument.annotation)
         argument.arg = renames.get(argument.arg, argument.arg)
 
@@ -867,6 +889,8 @@ def generate_reference(
     }
 
     def field_default(value: ast.expr | None) -> Any:
+        if isinstance(value, ast.Call) and ast.unparse(value.func) == "_attrs_field":
+            value = next((kw.value for kw in value.keywords if kw.arg == "default"), None)
         if value is None or (isinstance(value, ast.Name) and value.id == "UNSET"):
             return None
         try:

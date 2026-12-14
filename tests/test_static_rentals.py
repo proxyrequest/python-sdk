@@ -15,14 +15,17 @@ from proxyrequest_sdk.models import (
     IspCartGroupRequest,
     IspCartPurchaseRequest,
     IspCartReservation,
+    IspCredentialRequest,
     LocationSelectionRequest,
     PasswordModeEnum,
     PurchaseMutationRequest,
     RenewalCheckoutRequest,
     RenewalRequestRequest,
     RenewalSelectionRequest,
+    StaticCheckoutQuoteRequest,
     StaticCheckoutRequest,
     StaticExportRetrieveProtocol,
+    StaticPasswordResetRequest,
 )
 
 ORDER = UUID("550e8400-e29b-41d4-a716-446655440001")
@@ -231,6 +234,7 @@ async def test_static_rental_purchase_carries_one_header_across_lost_response(
         quote = await result(
             client.orders.quote_checkout(ORDER, body=StaticCheckoutRequest(gateway=WALLET))
         )
+        assert quote.supports_explicit_credentials is UNSET
         checkout = StaticCheckoutRequest(gateway=WALLET, expected_total=quote.total)
         first = await result(
             client.orders.checkout_with_response(ORDER, body=checkout, idempotency_key="pay")
@@ -406,3 +410,89 @@ async def test_password_rotation_preserves_order_reset_and_can_target_a_group(
         for request in requests[1:3]:
             assert request.url.params["endpoint_id"] == str(ENDPOINT)
             assert request.headers["Idempotency-Key"] == "rotate-endpoint"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("asynchronous", [False, True])
+@pytest.mark.parametrize("mode", [PasswordModeEnum.UNIQUE, PasswordModeEnum.SHARED])
+async def test_explicit_credentials_only_sent_at_checkout(
+    asynchronous: bool, mode: PasswordModeEnum
+) -> None:
+    quote = {"total": 300, "currency": "USD", "groups": []}
+    responses: list[httpx.Response | httpx.HTTPError] = [
+        httpx.Response(200, json={**quote, "supports_explicit_credentials": False}),
+        httpx.Response(200, json={**quote, "supports_explicit_credentials": True}),
+        httpx.ReadError("Response lost after checkout"),
+        httpx.Response(200, json=FIXTURES["invoice_full"]),
+    ]
+    pairs = [
+        IspCredentialRequest(username="a" * 24, password="c" * 24),
+        IspCredentialRequest(
+            username="b" * 24, password=("c" if mode is PasswordModeEnum.SHARED else "d") * 24
+        ),
+    ]
+    payment = StaticCheckoutRequest(
+        gateway=MANUAL, status=PAID, expected_total=300, credentials=pairs, password_mode=mode
+    )
+    assert pairs[0].password not in repr(payment)
+    assert pairs[0].username not in repr(payment)
+    async with mocked_client(asynchronous, responses) as (client, requests):
+        unsupported = await result(
+            client.orders.quote_checkout(ORDER, body=StaticCheckoutQuoteRequest(gateway=MANUAL))
+        )
+        assert unsupported.supports_explicit_credentials is False
+        supported = await result(client.orders.quote_checkout_with_response(ORDER, body=payment))
+        assert supported.data.supports_explicit_credentials is True
+        assert all("credentials" not in json.loads(request.content) for request in requests)
+        await result(client.orders.checkout(ORDER, body=payment, idempotency_key="manual-isp"))
+        assert requests[2].content == requests[3].content
+        assert all(request.headers["Idempotency-Key"] == "manual-isp" for request in requests[2:])
+        assert json.loads(requests[2].content) == {
+            "gateway": "manual",
+            "status": "paid",
+            "expected_total": 300,
+            "password_mode": mode.value,
+            "credentials": [pair.to_dict() for pair in pairs],
+        }
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("asynchronous", [False, True])
+async def test_set_password_for_one_endpoint(asynchronous: bool) -> None:
+    body = StaticPasswordResetRequest(password="0123456789abcdef01234567")
+    assert str(body.password) not in repr(body)
+    responses = [
+        httpx.Response(202, json={"message": "Password rotation queued.", "success": True})
+    ]
+    async with mocked_client(asynchronous, responses) as (client, requests):
+        queued = await result(
+            client.orders.reset_proxy_password_with_response(
+                ORDER, endpoint_id=ENDPOINT, idempotency_key="set-password", body=body
+            )
+        )
+        assert queued.status_code == 202 and queued.data.success
+        (request,) = requests
+        assert request.url.path == f"/api/v1/orders/{ORDER}/proxy-password/reset"
+        assert request.url.params["endpoint_id"] == str(ENDPOINT)
+        assert request.headers["Idempotency-Key"] == "set-password"
+        assert json.loads(request.content) == {"password": body.password}
+
+
+def test_legacy_checkout_positional_arguments_still_select_payment_status_and_mode() -> None:
+    request = StaticCheckoutRequest(
+        MANUAL,
+        UNSET,
+        UNSET,
+        UNSET,
+        UNSET,
+        UNSET,
+        UNSET,
+        UNSET,
+        300,
+        "pay",
+        PAID,
+        PasswordModeEnum.SHARED,
+    )
+    assert request.credentials is UNSET
+    assert request.status is PAID
+    assert request.password_mode is PasswordModeEnum.SHARED

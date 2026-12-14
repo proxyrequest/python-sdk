@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
@@ -22,6 +23,8 @@ class CheckoutQuote:
     total: int
     currency: str
     groups: list[PurchaseGroup]
+    supports_explicit_credentials: bool | Unset = UNSET
+    """ This administrator key may supply one username and password per IP at paid checkout. """
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -36,6 +39,8 @@ class CheckoutQuote:
             groups_item = groups_item_data.to_dict()
             groups.append(groups_item)
 
+        supports_explicit_credentials = self.supports_explicit_credentials
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -45,6 +50,8 @@ class CheckoutQuote:
                 "groups": groups,
             }
         )
+        if supports_explicit_credentials is not UNSET:
+            field_dict["supports_explicit_credentials"] = supports_explicit_credentials
 
         return field_dict
 
@@ -64,10 +71,13 @@ class CheckoutQuote:
 
             groups.append(groups_item)
 
+        supports_explicit_credentials = d.pop("supports_explicit_credentials", UNSET)
+
         checkout_quote = cls(
             total=total,
             currency=currency,
             groups=groups,
+            supports_explicit_credentials=supports_explicit_credentials,
         )
 
         checkout_quote.additional_properties = d

@@ -13,6 +13,10 @@ from ..models.invoice_create_request_gateway_enum import InvoiceCreateRequestGat
 from ..models.invoice_create_request_status_enum import InvoiceCreateRequestStatusEnum
 from ..models.password_mode_enum import PasswordModeEnum
 from ..types import UNSET, Unset
+from typing import cast
+
+if TYPE_CHECKING:
+    from ..models.isp_credential_request import IspCredentialRequest
 
 
 T = TypeVar("T", bound="StaticCheckoutRequest")
@@ -42,6 +46,12 @@ class StaticCheckoutRequest:
     coupon_code: str | Unset = UNSET
     expected_total: int | Unset = UNSET
     idempotency_key: str | Unset = UNSET
+    credentials: list[IspCredentialRequest] | Unset = _attrs_field(
+        default=UNSET, kw_only=True, repr=False
+    )
+    """ Administrator API key only, for paid manual ISP checkout with independent credentials. Supply one unique
+    username per IP in reservation orders/line order. Passwords must match password_mode. Both fields are 24
+    lowercase hex characters. """
     status: InvoiceCreateRequestStatusEnum | Unset = UNSET
     """ * `pending` - pending * `paid` - paid """
     password_mode: PasswordModeEnum | Unset = UNSET
@@ -49,6 +59,8 @@ class StaticCheckoutRequest:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.isp_credential_request import IspCredentialRequest
+
         gateway = self.gateway.value
 
         country_code = self.country_code
@@ -70,6 +82,13 @@ class StaticCheckoutRequest:
         expected_total = self.expected_total
 
         idempotency_key = self.idempotency_key
+
+        credentials: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.credentials, Unset):
+            credentials = []
+            for credentials_item_data in self.credentials:
+                credentials_item = credentials_item_data.to_dict()
+                credentials.append(credentials_item)
 
         status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
@@ -104,6 +123,8 @@ class StaticCheckoutRequest:
             field_dict["expected_total"] = expected_total
         if idempotency_key is not UNSET:
             field_dict["idempotency_key"] = idempotency_key
+        if credentials is not UNSET:
+            field_dict["credentials"] = credentials
         if status is not UNSET:
             field_dict["status"] = status
         if password_mode is not UNSET:
@@ -113,6 +134,8 @@ class StaticCheckoutRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.isp_credential_request import IspCredentialRequest
+
         d = dict(src_dict)
         gateway = InvoiceCreateRequestGatewayEnum(d.pop("gateway"))
 
@@ -139,6 +162,15 @@ class StaticCheckoutRequest:
 
         idempotency_key = d.pop("idempotency_key", UNSET)
 
+        _credentials = d.pop("credentials", UNSET)
+        credentials: list[IspCredentialRequest] | Unset = UNSET
+        if _credentials is not UNSET:
+            credentials = []
+            for credentials_item_data in _credentials:
+                credentials_item = IspCredentialRequest.from_dict(credentials_item_data)
+
+                credentials.append(credentials_item)
+
         _status = d.pop("status", UNSET)
         status: InvoiceCreateRequestStatusEnum | Unset
         if isinstance(_status, Unset):
@@ -164,6 +196,7 @@ class StaticCheckoutRequest:
             coupon_code=coupon_code,
             expected_total=expected_total,
             idempotency_key=idempotency_key,
+            credentials=credentials,
             status=status,
             password_mode=password_mode,
         )

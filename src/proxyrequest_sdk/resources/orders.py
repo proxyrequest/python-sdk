@@ -42,7 +42,9 @@ from .._generated.models.replacement_request_request import ReplacementRequestRe
 from .._generated.models.replacement_response import ReplacementResponse
 from .._generated.models.reservation_cancellation import ReservationCancellation
 from .._generated.models.reset_password_request import ResetPasswordRequest
+from .._generated.models.static_checkout_quote_request import StaticCheckoutQuoteRequest
 from .._generated.models.static_checkout_request import StaticCheckoutRequest
+from .._generated.models.static_password_reset_request import StaticPasswordResetRequest
 from .._generated.types import UNSET
 from uuid import UUID
 from .._generated.types import Unset
@@ -575,7 +577,7 @@ class OrdersResource:
         self,
         id: UUID,
         *,
-        body: StaticCheckoutRequest,
+        body: StaticCheckoutQuoteRequest | StaticCheckoutRequest,
         accept_language: str | Unset = UNSET,
         impersonate_user_id: str | Unset = UNSET,
     ) -> CheckoutQuote:
@@ -595,7 +597,7 @@ class OrdersResource:
         self,
         id: UUID,
         *,
-        body: StaticCheckoutRequest,
+        body: StaticCheckoutQuoteRequest | StaticCheckoutRequest,
         accept_language: str | Unset = UNSET,
         impersonate_user_id: str | Unset = UNSET,
     ) -> ApiResponse[CheckoutQuote]:
@@ -903,6 +905,7 @@ class OrdersResource:
         self,
         id: UUID,
         *,
+        body: StaticPasswordResetRequest | Unset = UNSET,
         endpoint_id: UUID | Unset = UNSET,
         idempotency_key: str | Unset = UNSET,
         accept_language: str | Unset = UNSET,
@@ -915,6 +918,7 @@ class OrdersResource:
                 _orders_proxy_password_reset_create.sync_detailed,
                 _idempotent=isinstance(idempotency_key, str),
                 id=id,
+                body=body,
                 endpoint_id=endpoint_id,
                 idempotency_key=idempotency_key,
                 accept_language=accept_language,
@@ -926,6 +930,7 @@ class OrdersResource:
         self,
         id: UUID,
         *,
+        body: StaticPasswordResetRequest | Unset = UNSET,
         endpoint_id: UUID | Unset = UNSET,
         idempotency_key: str | Unset = UNSET,
         accept_language: str | Unset = UNSET,
@@ -938,6 +943,7 @@ class OrdersResource:
                 _orders_proxy_password_reset_create.sync_detailed,
                 _idempotent=isinstance(idempotency_key, str),
                 id=id,
+                body=body,
                 endpoint_id=endpoint_id,
                 idempotency_key=idempotency_key,
                 accept_language=accept_language,
@@ -1524,7 +1530,7 @@ class AsyncOrdersResource:
         self,
         id: UUID,
         *,
-        body: StaticCheckoutRequest,
+        body: StaticCheckoutQuoteRequest | StaticCheckoutRequest,
         accept_language: str | Unset = UNSET,
         impersonate_user_id: str | Unset = UNSET,
     ) -> CheckoutQuote:
@@ -1544,7 +1550,7 @@ class AsyncOrdersResource:
         self,
         id: UUID,
         *,
-        body: StaticCheckoutRequest,
+        body: StaticCheckoutQuoteRequest | StaticCheckoutRequest,
         accept_language: str | Unset = UNSET,
         impersonate_user_id: str | Unset = UNSET,
     ) -> ApiResponse[CheckoutQuote]:
@@ -1852,6 +1858,7 @@ class AsyncOrdersResource:
         self,
         id: UUID,
         *,
+        body: StaticPasswordResetRequest | Unset = UNSET,
         endpoint_id: UUID | Unset = UNSET,
         idempotency_key: str | Unset = UNSET,
         accept_language: str | Unset = UNSET,
@@ -1864,6 +1871,7 @@ class AsyncOrdersResource:
                 _orders_proxy_password_reset_create.asyncio_detailed,
                 _idempotent=isinstance(idempotency_key, str),
                 id=id,
+                body=body,
                 endpoint_id=endpoint_id,
                 idempotency_key=idempotency_key,
                 accept_language=accept_language,
@@ -1875,6 +1883,7 @@ class AsyncOrdersResource:
         self,
         id: UUID,
         *,
+        body: StaticPasswordResetRequest | Unset = UNSET,
         endpoint_id: UUID | Unset = UNSET,
         idempotency_key: str | Unset = UNSET,
         accept_language: str | Unset = UNSET,
@@ -1887,6 +1896,7 @@ class AsyncOrdersResource:
                 _orders_proxy_password_reset_create.asyncio_detailed,
                 _idempotent=isinstance(idempotency_key, str),
                 id=id,
+                body=body,
                 endpoint_id=endpoint_id,
                 idempotency_key=idempotency_key,
                 accept_language=accept_language,
